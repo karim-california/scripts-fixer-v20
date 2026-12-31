@@ -69,37 +69,6 @@
         "strong": "#474747"
       }
     },
-    "tokyo-night": {
-      "name": "Tokyo Night Storm",
-      "slug": "tokyo-night",
-      "category": "terminal-cyber",
-      "description": "Tokyo Night Storm edition with clean cool undertones and neon pastel syntax.",
-      "whyUsed": "Reduces glare while maintaining crisp code comprehension; modern aesthetic standard for developer products.",
-      "recommendedDomains": ["terminals", "dashboards", "engineering-blogs", "cli-apps"],
-      "contrastRating": "WCAG-AA",
-      "planes": {
-        "plane0_base": { "hex": "#1F2335", "hsl": "230 26% 17%", "role": "Storm canvas ground" },
-        "plane1_raised": { "hex": "#24283B", "hsl": "229 24% 19%", "role": "Section wells and sidebars" },
-        "plane2_surface": { "hex": "#292E42", "hsl": "229 23% 21%", "role": "Card surfaces" },
-        "plane3_elevated": { "hex": "#343A52", "hsl": "228 22% 26%", "role": "Hover panels" }
-      },
-      "typography": {
-        "fg_primary": { "hex": "#C0CAF5", "hsl": "228 75% 86%", "contrastVsBase": 10.4 },
-        "fg_muted": { "hex": "#787C99", "hsl": "232 13% 54%", "contrastVsBase": 4.5 },
-        "fg_subtle": { "hex": "#565A6E", "hsl": "230 12% 38%", "contrastVsBase": 3.1 }
-      },
-      "accents": {
-        "primary": { "hex": "#7AA2F7", "hsl": "221 89% 72%", "role": "Cornflower Blue CTA" },
-        "primary_fg": { "hex": "#1F2335", "hsl": "230 26% 17%", "contrast": 8.9 },
-        "accent": { "hex": "#BB9AF7", "hsl": "261 88% 79%", "role": "Lilac Purple highlight" },
-        "cyan": { "hex": "#7DCFFF", "hsl": "202 100% 75%", "role": "Ice Cyan data tag" },
-        "green": { "hex": "#9ECE6A", "hsl": "88 48% 65%", "role": "Positive state" }
-      },
-      "borders": {
-        "hairline": "rgba(192, 202, 245, 0.10)",
-        "strong": "rgba(192, 202, 245, 0.20)"
-      }
-    },
     "one-dark-pro": {
       "name": "One Dark Pro",
       "slug": "one-dark-pro",

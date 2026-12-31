@@ -15,7 +15,7 @@
 
 A modern design system cannot rely on a single color palette. Different software domains require distinct emotional registers:
 - **Cloud Infrastructure, AI, & Developer Tools:** Require deep navy, midnight slate, vibrant purple, and electric cyan to signal precision, concurrency, and intelligence.
-- **Code Editors & Technical Dashboards:** Require syntax-informed VS Code palettes (Dark+, Tokyo Night, One Dark, Monokai Pro) that reduce eye strain during prolonged multi-hour focus.
+- **Code Editors & Technical Dashboards:** Require syntax-informed VS Code palettes (Dark+, One Dark, Monokai Pro) that reduce eye strain during prolonged multi-hour focus.
 - **Analytics, Metrics & Observability:** Require standardized sequential, diverging, and density heatmap scales (Plasma, Emerald-to-Gold, Red-Amber-Green) where color encodes mathematical values without cognitive ambiguity.
 - **High-Trust Enterprise & Editorial Work:** Require warm-paper lights and warm-black darks with amber/bronze restraint that convey bespoke human craftsmanship rather than disposable SaaS templates.
 
@@ -79,24 +79,7 @@ A modern design system cannot rely on a single color palette. Different software
 | Text Primary | `--fg` | `#D4D4D4` | `0 0% 83%` | Default code and prose |
 | Text Muted | `--fg-muted` | `#858585` | `0 0% 52%` | Comments, line numbers, subtle text |
 
-### 3.2 Tokyo Night (Storm Edition)
-- **Domain:** Modern CLI tools, terminal dashboards, engineering community hubs.
-- **Why Used:** Subtle deep blue-grey canvas prevents glare, paired with high-saturation neon pastel accents for maximum readability.
-
-| Token Name | Hex | HSL | Role |
-|:---|:---|:---|:---|
-| `--bg` | `#1F2335` | `230 26% 17%` | Storm canvas ground |
-| `--bg-raised` | `#24283B` | `229 24% 19%` | Section backgrounds and sidebars |
-| `--surface` | `#292E42` | `229 23% 21%` | Card surfaces |
-| `--primary` | `#7AA2F7` | `221 89% 72%` | Electric cornflower blue CTA |
-| `--accent` | `#BB9AF7` | `261 88% 79%` | Soft lilac purple highlight |
-| `--cyan` | `#7DCFFF` | `202 100% 75%` | Ice cyan data points |
-| `--green` | `#9ECE6A` | `88 48% 65%` | Fresh spring green for positive states |
-| `--orange` | `#FF9E64` | `23 100% 69%` | Warm peach orange for alerts |
-| `--fg` | `#C0CAF5` | `228 75% 86%` | Pale violet white primary text |
-| `--fg-muted` | `#787C99` | `232 13% 54%` | Slate purple secondary text |
-
-### 3.3 One Dark Pro (Atom Classic)
+### 3.2 One Dark Pro (Atom Classic)
 - **Domain:** Documentation viewers, technical specifications, markdown readers.
 - **Why Used:** Chalky slate base with soft, warm pastel syntax accents that have been battle-tested over a decade of developer usage.
 
@@ -112,7 +95,7 @@ A modern design system cannot rely on a single color palette. Different software
 | `--amber` | `#E5C07B` | `39 67% 69%` | Soft amber warning / constants |
 | `--fg` | `#ABB2BF` | `219 14% 71%` | Neutral warm slate text |
 
-### 3.4 GitHub Dark High Contrast
+### 3.3 GitHub Dark High Contrast
 - **Domain:** Accessibility-first interfaces, mission-critical operations, financial ledgers.
 - **Why Used:** Exceeds WCAG AAA requirements with zero visual ambiguity and crisp boundaries.
 
@@ -127,7 +110,7 @@ A modern design system cannot rely on a single color palette. Different software
 | `--fg` | `#FFFFFF` | `0 0% 100%` | Stark pure white text |
 | `--fg-muted` | `#C9D1D9` | `210 17% 82%` | High-contrast muted text |
 
-### 3.5 Monokai Pro
+### 3.4 Monokai Pro
 - **Domain:** Gaming platforms, creative tooling, telemetry feeds, high-impact landing pages.
 - **Why Used:** Warm organic slate ground with electric fluorescent accents for maximum personality and visual snap.
 
@@ -219,7 +202,7 @@ When generating or refactoring UI, an AI agent must follow this decision tree:
 [Incoming Project Domain]
    │
    ├─► Developer CLI / IDE / Technical Docs?
-   │     └─► Select VS Code Theme Family (Dark+, Tokyo Night, or One Dark)
+   │     └─► Select VS Code Theme Family (Dark+ or One Dark)
    │
    ├─► Cloud Infrastructure / AI Platform / Cybersecurity?
    │     └─► Select Navy Blue & Purple Theme (#0A0F1D + Electric Violet #A855F7)

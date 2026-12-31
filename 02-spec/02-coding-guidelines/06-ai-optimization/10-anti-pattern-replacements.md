@@ -208,7 +208,7 @@ gitmap cat "![Attached Image 1](file-uri:///<drive>:/path/to/media_1792894009084
 gitmap cat "1. @[assets/media_1792894009084_45b4893f.png] # consider the file is relative from the repo"
 gitmap cat "1. @[../repo-cache/assets/media_1792894009084_45b4893f.png] # consider the file is relative from the repo outside of the repo"
 
-# Safe image asset inspection: renders structured TokyoNight cards (dimensions, size, status) instead of binary noise
+# Safe image asset inspection: renders structured terminal palette cards (dimensions, size, status) instead of binary noise
 gitmap cat assets/screenshots/media_1792894009084_45b4893f.png
 ```
 
@@ -304,7 +304,7 @@ gitmap cat <filepath> -t <tail>
 | Inspection Need | ❌ Banned Pattern (`gitmap ps`) | ✅ Mandatory GitMap Command | Latency & Architectural Advantage |
 | :--- | :--- | :--- | :--- |
 | Directory file listing | `gitmap ps "dir [path]"`<br>`gitmap ps "Get-ChildItem [path]"` | `gitmap dir [path]`<br>`gitmap ls [path]`<br>`gitmap lf [path]` | <1ms compiled Go file enumeration; zero PowerShell .NET runtime startup. |
-| Subtask / plan inventory | `gitmap ps "Get-ChildItem .ai-memory/plans"` | `gitmap agent subtask ls [task-id]`<br>`gitmap plans` | Queries SQLite task registry directly; outputs formatted Tokyo Night status cards. |
+| Subtask / plan inventory | `gitmap ps "Get-ChildItem .ai-memory/plans"` | `gitmap agent subtask ls [task-id]`<br>`gitmap plans` | Queries SQLite task registry directly; outputs formatted terminal palette status cards. |
 | Cognitive decision trace | `gitmap ps "Select-String ..."` | `gitmap heatmap`<br>`gitmap heatmap tree` | 3-tier SQLite discovery, active agent lease tracking, and causal execution trees. |
 | File viewing & slicing | `gitmap ps "Get-Content <file>"`<br>`gitmap ps "cat <file>"` | `gitmap cat <file> [-L A:B] [-q query]` | Zero-disk unbuffered streaming, line range slicing, query extraction, image card safety. |
 

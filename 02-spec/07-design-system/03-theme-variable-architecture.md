@@ -234,7 +234,7 @@ This enables usage like:
 
 The variable system natively supports dynamic re-theming across multiple complete design languages:
 1. **Navy Blue & Purple:** Deep midnight navy base (`#0A0F1D`) with electric violet (`#A855F7`) and ice cyan (`#38BDF8`).
-2. **VS Code Ecosystem:** Visual Studio Code Dark+, Tokyo Night Storm, One Dark Pro, GitHub Dark High Contrast, and Monokai Pro.
+2. **VS Code Ecosystem:** Visual Studio Code Dark+, One Dark Pro, GitHub Dark High Contrast, and Monokai Pro.
 3. **Heatmap & Density Scales:** Continuous Plasma thermal, Diverging Red-Amber-Green, and GitHub-style activity matrices.
 4. **Warm Editorial & Craft:** Warm-black dark base (`#0B0A09`), warm paper light base (`#FBF9F6`), and brand amber (`#FFAD01`).
 

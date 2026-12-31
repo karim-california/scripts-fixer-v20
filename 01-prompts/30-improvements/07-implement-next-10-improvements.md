@@ -219,7 +219,7 @@ sequenceDiagram
 
 ### Verification Gate Execution Commands:
 1. **Build Pass:** `go build ./...` or `pnpm build` (verify zero syntax/type errors).
-2. **Static Linters:** `python .agents/scripts/07-relative-path-fixer.py --check-only` and `python .agents/scripts/04-newline-fixer.py --check-only`.
+2. **Static Linters:** `python .agents/scripts/07-relative-path-fixer.py --check-only` (LF is enforced automatically by Git, `.gitattributes`, `.editorconfig`, IDE `"files.eol": "\n"`, and `gitmap cpf/cbf/cfr/cpc` — do NOT run `04-newline-fixer.py` after routine edits).
 3. **Targeted Tests:** `go test -v ./pkg/...` (isolated unit tests with zero OS modifications).
 4. **GitMap Atomic Commit & Push:**
    `gitmap cpf "improvements - implement next 10 improvements batch"` (using hyphen format without colons).

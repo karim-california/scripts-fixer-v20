@@ -28,34 +28,27 @@ Activate this skill when:
 
 ---
 
-## 2. Mandatory Reading Sequence (Strict Relative Paths)
+## 2. Mandatory Reading Sequence (Strict Relative Paths — Tier-1 First)
 
-AI agents MUST sequentially ingest these specification files:
+AI agents (especially Gemini Hydrogen Low/Medium) MUST read the **authoritative Tier-1/Tier-2 cards FIRST**:
 
-1. `02-spec/07-design-system/02-design-principles.md` — 60/30/10 visual balance, 4-plane depth hierarchy, single-accent Von Restorff rule.
-2. `02-spec/07-design-system/04-typography.md` — Fluid type scale (`clamp()`), Ubuntu headings, Poppins body, JetBrains Mono eyebrows.
-3. `02-spec/07-design-system/05-spacing-layout.md` — Content max width (`1280px`), responsive gutters, vertical section rhythms.
-4. `02-spec/07-design-system/10-header-navigation.md` — 72px sticky glass header, 12px scroll threshold, safe-region pointer physics (`pad = 14px`, 220ms debounce), `SlideSwapLabel` nav links, sticky-safe mobile drawer.
-5. `02-spec/07-design-system/11-button-system.md` — 6 Button variants, 4 sizes (`sm: 36px`, `md: 44px`, `lg: 52px`, `icon: 44px`). Hover is color, border, opacity, or shadow only, for 300ms. No shine sweep, no lift, no scale.
-6. `02-spec/07-design-system/16-theme-catalogue-and-palettes.md` — Multi-theme catalog, semantic color token mappings, contrast verification.
-7. `02-spec/07-design-system/21-css3-animations-and-interactions.md` — Hardware-accelerated CSS3 keyframes, marquees, accordions, neon borders.
-8. `02-spec/07-design-system/25-page-assembly.md` — Site and blog shells, copy length constraints.
-9. `02-spec/07-design-system/33-mega-menu-components.md` — Avant-garde mega panel dropdown: 260ms entrance, multi-column grid, growing left hairline, 3D flip card.
-10. `02-spec/07-design-system/36-website-content-builder-mode.md` — Website visual builder overlay, in-place text editor, diff tracking, and zip export.
-11. `02-spec/07-design-system/37-image-specifications.md` — Infographics, social banners, thumbnails, safe zones, aspect ratios.
-12. `02-spec/07-design-system/38-card-and-pricing-components.md` — 3-tier pricing table matrix, featured badges, floating editorial sections.
-13. `02-spec/07-design-system/41-homepage-and-blog-sections.md` — 15 Flagship homepage sections and complete blog editorial templates.
-14. `02-spec/07-design-system/51-neuromarketing-highlight-and-mind-map.md` — Additive. Chip `#ffda46` with ink `#181208`, three-line headline, thin-border mind map. Do not skip files 1–13 because this file exists.
-15. `02-spec/07-design-system/54-weak-ai-build-checklist.md` — Additive. One hover kind, quota bar, development-only design logger. Do not skip files 1–14 because this file exists.
-16. `02-spec/07-design-system/55-small-card-groups.md` — Additive. Peer cards are `1`, `2`, or `4`. `3` is a decision trio only. Return the completion report.
-17. `02-spec/07-design-system/56-input-hover-and-strict-avoid.md` — Additive. Form hover does not move the control. Pale green keeps dark ink.
-18. `02-spec/07-design-system/57-builder-record.md` — Additive. Content click record. File `36` stays.
-19. `02-spec/07-design-system/58-fact-panel-call-pair-and-slider.md` — Additive. Four facts in two rows of two, one phrase, joined call pair, Awansoft slider.
-20. `02-spec/07-design-system/59-strictly-avoid.md` — Additive ban list. Files `46` through `58` stay the contracts.
-21. `02-spec/07-design-system/00-universal-ai-contract.md` — Tier-1 contract (`16` tokens, `6` motion primitives, Krug `7` rules, `z-index` ladder, Plan `572` quick rules).
-22. `02-spec/07-design-system/72-contrast-color-spacing-and-border-laws.md` — Robin Williams `1.5×`, `60/30/10` + Blur Test, `4/8/16/24/32/48` scale, Border Elimination + `3:1` input outline exception, Proximity Binding.
-23. `02-spec/07-design-system/73-linear-density-iconography-and-ux-laws.md` — Linear 5 Decisions, ReUI `0px` sidebar title-to-icon alignment, 1-icon-set law (`Iconoir`, `Phosphor`, `Heroicons`, `Tabler`), 6 UX laws, Airbnb 5 search-sheet rules, unified button contract (`>= 44px`, locked loading, focus ring, disabled reason).
-24. `02-spec/07-design-system/74-skeletons-speed-and-motion-catalog.md` — 6 perceived-speed patterns (`CLS = 0` L->R skeletons, `1 KB` LQIP, `scaleX()`, optimistic rollback), reconciled ADOPTED vs BANNED micro-interactions.
+1. `02-spec/07-design-system/00-universal-ai-contract.md` — **READ FIRST.** Master Precedence Rule, `16` tokens, `300ms` motion contract (`transform: none`), `#15803D` light brand green, `4/8/12px` radius + concentric math, Krug `7` rules, `z-index` ladder.
+2. `02-spec/07-design-system/76-notifications-visibility-toast-timer-and-inline-alerts.md` — **Notifications V2.** 5-tier matrix (blocking errors inline), Light+Dark WCAG AA tokens, always-visible `×`, `4s + 1s/10w` timer, hover/focus/tab-hidden pause, `role="status"`/`role="alert"`, 30s dedup, modal recession, `300ms` fade + `scaleX()`.
+3. `02-spec/07-design-system/77-v2-ui-patterns-concentric-radius-badges-table-actions-and-clarity-test.md` — **V2 Patterns & Clarity Test.** 3-icons-1-menu tables, concentric radii, 4-color badges, success-is-a-system, `>= 3:1` input border, one-sun shadows, HTML 2026 primitives, `./assets/v2-examples/`, and `CL-01`–`CL-08` Clarity Test.
+4. `02-spec/07-design-system/72-contrast-color-spacing-and-border-laws.md` — Robin Williams `1.5×`, `60/30/10` + Blur Test, `4/8/16/24/32/48` scale, Border Elimination + `3:1` input outline exception, Proximity Binding.
+5. `02-spec/07-design-system/73-linear-density-iconography-and-ux-laws.md` — Linear 5 Decisions, ReUI `0px` sidebar title-to-icon alignment, 1-icon-set law (`Iconoir`, `Phosphor`, `Heroicons`, `Tabler`), 6 UX laws, Airbnb 5 search-sheet rules, unified button contract (`>= 44px`, locked loading, focus ring, disabled reason).
+6. `02-spec/07-design-system/74-skeletons-speed-and-motion-catalog.md` — 6 perceived-speed patterns (`CLS = 0` L->R skeletons, `1 KB` LQIP, `scaleX()`, optimistic rollback), reconciled ADOPTED vs BANNED micro-interactions (`300ms` accordion per `00-`).
+7. `02-spec/07-design-system/75-css-units-typography-search-ux-and-f-pattern-layout.md` — CSS unit matrix (`rem`/`%`/`vw`/`em`/`px`), house font stack (`Ubuntu`/`Poppins`/`JetBrains Mono`), 5-fix search bar (`⌘K`, `180ms` debounce, 2-stage `Esc`), F-pattern scanning.
+8. **Load ONLY the matching Tier-2 component card when relevant:**
+   - `02-spec/07-design-system/66-app-shell-menus-and-sitemap.md` (shell/menus)
+   - `02-spec/07-design-system/67-kanban-board-and-pointer-dnd.md` (kanban)
+   - `02-spec/07-design-system/68-notifications-toasts-and-banners.md` (tier taxonomy companion to `76-`)
+   - `02-spec/07-design-system/69-glossy-buttons-tables-modals-and-states.md` (buttons/tables/modals/states)
+   - `02-spec/07-design-system/70-slide-presentation-craft-contrast-and-glow-restraint.md` (slides)
+   - `02-spec/07-design-system/71-bug-recorder-media-truth-gate.md` (bug recorder)
+
+### Reference Archive (Read ONLY when explicitly tasked — `00-`, `76-`, `77-` override any conflict)
+- Legacy layout/component references: `02-design-principles.md`, `04-typography.md`, `05-spacing-layout.md`, `10-header-navigation.md`, `11-button-system.md`, `16-theme-catalogue-and-palettes.md`, `21-css3-animations-and-interactions.md`, `25-page-assembly.md`, `33-mega-menu-components.md`, `36-website-content-builder-mode.md`, `37-image-specifications.md`, `38-card-and-pricing-components.md`, `41-homepage-and-blog-sections.md`, `46-contrast-play-notification-and-instance-bars.md`, `47-css3-03s-motion-waterdrop-and-glow-restraint.md`, `48-compact-buttons-border-radius-and-icon-grouping.md`, `49-design-system-dry-architecture-and-anti-patterns.md`, `50-ai-and-reviewer-design-checklist.md`, `51-neuromarketing-highlight-and-mind-map.md`, `54-weak-ai-build-checklist.md`, `55-small-card-groups.md`, `56-input-hover-and-strict-avoid.md`, `57-builder-record.md`, `58-fact-panel-call-pair-and-slider.md`, `59-strictly-avoid.md`, `65-spatial-breathing-proximity-and-whitespace-ux.md`.
 
 ## 3. Core Architectural Rules
 
@@ -64,4 +57,4 @@ AI agents MUST sequentially ingest these specification files:
 3. **Strict Relative Git Paths:** No absolute paths or `file:///` URIs.
 4. **Strict Lowercase File Naming:** All generated files must be lowercase kebab-case.
 5. **Strict Boolean Standards:** Positive booleans evaluated implicitly (`if isReady`). Zero explicit `== true`.
-6. **Step-3 Headless Browser Pixel QA:** Validate modified pages with `gitmap_browser_inspect` at `1440x900` & `390x844` (`0` horizontal overflow, `0` overlapping clickable rects, `>= 4.5:1` text contrast, `>= 3:1` input outline, live scroll check). Run `python linter-scripts/check-design-system.py`.
+6. **Step-3 Clarity & Headless Browser Pixel QA:** Validate modified pages with `npm run test:clarity` (`e2e/clarity-and-notifications.spec.ts`) at `1440x900` & `390x844` (`CL-01`–`CL-08`: `0` horizontal overflow, `0` overlapping clickable rects, `>= 4.5:1` text contrast, `>= 3:1` input outline, `300ms` transitions, toast lifecycle, `0` console/CSRF errors). Run `python linter-scripts/check-design-system.py --files <changed>`.

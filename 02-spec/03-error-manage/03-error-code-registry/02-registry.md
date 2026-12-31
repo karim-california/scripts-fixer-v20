@@ -56,7 +56,8 @@
 | `SM-PE` | SM Project Editor | 17000-17999 | `02-spec/02-spec-management-software/05-features/28-project-editor/` | ✅ Active |
 | `SM-GS` | SM GSearch CLI | 18000-18249 | `02-spec/02-spec-management-software/05-features/22-golang-search-cli/` | ✅ Active |
 | `SM-RT` | SM Realtime | 2800-2849 | `02-spec/02-spec-management-software/05-features/18-realtime/` | ✅ Active |
-| `BUG` | Bug Recording | 18250-18299 | `02-spec/03-error-manage/04-bug-recording/` | ✅ Active |
+| `BUG` | Bug Recording | 18250-18299 | `02-spec/03-error-manage/04-bug-recording/001-bug-record-schema-spec.md` (`error-codes.json`) | ✅ Active (18250-18260 assigned) |
+| `NOTIF` | Notifications & Rule Engine | 18300-18349 | `02-spec/03-error-manage/05-notifications/007-notification-error-codes.json` | ✅ Active (18300-18310 assigned) |
 | `SM-RV` | SM Registry Validator | 2850-2859 | `02-spec/03-error-manage/03-error-code-registry/08-overlap-validator.md` | ✅ Active |
 | `CAST` | Type Casting (Cross-Cutting) | GEN-600-01 to GEN-600-10 | `02-spec/02-coding-guidelines/01-cross-language/03-casting-elimination-patterns.md` | ✅ Active |
 | `MWS` | Main/Worker Service (Worker tier) | 21000-21099 | `02-spec/19-main-worker-service/14-error-codes.md` | ✅ Active |
@@ -628,7 +629,9 @@ Both formats are valid. Go CLI tools use flat integers in API responses, constan
 16800-16999 --- [UNALLOCATED]
 17000-17999 SM-PE (SM Project Editor) ✅ Reassigned from 13xxx
 18000-18249 SM-GS (SM GSearch CLI) ✅ Reassigned from 1xxx-12xxx
-18250-18999 --- [UNALLOCATED]
+18250-18299 BUG   (Bug Recording) ✅ Active (18250-18260)
+18300-18349 NOTIF (Notifications & Rule Engine) ✅ Active (18300-18310)
+18350-18999 ---   [UNALLOCATED]
 19000-19019 AB  (Lovable Reasoning) ✅ Reassigned from 10500-10519
 19020-19999 --- [UNALLOCATED]
 20000-20999 AB-TR (Non-Vector RAG) ✅ Reassigned from 12000-12999

@@ -231,7 +231,7 @@ Every prompt in this suite operates using a strict two-phase loop budget:
 
 ### Phase 2: Autonomous Code Refactoring & Verification (Steps N/2+1 to N)
 
-1. **Autofixer-First Execution:** Run deterministic AST autofixers first on target files (`05-guideline-autofixer.py`, `08-naming-autofixer.py`, `04-newline-fixer.py`, `07-relative-path-fixer.py`) to automatically resolve 80-90% of mechanical violations.
+1. **Autofixer-First Execution:** Run deterministic AST autofixers first on target files (`05-guideline-autofixer.py`, `08-naming-autofixer.py`, `07-relative-path-fixer.py`) to automatically resolve 80-90% of mechanical violations. (LF is enforced automatically by Git, `.gitattributes`, `.editorconfig`, IDE `"files.eol": "\n"`, and `gitmap cpf/cbf/cfr/cpc` — do NOT run `04-newline-fixer.py` after routine edits.)
 2. **Cognitive Refactoring:** Agent performs surgical architectural refactoring on the remaining complex logic (<= 8–15 line functions, single return types, `*AppError` envelopes).
 3. **Linter Verification & File Recording:** Execute targeted file-level linters/autofixers on specifically modified files (`exit 0`). Atomically record all modified files into `.ai-memory/temp/recent-file-changes.json` under lock (`python 03-ai-scripts/33-test-inventory-generator.py --record <files...>`). DO NOT run `06-cicd-local-runner.py`, build checks, or test suites during routine execution turns (verified locally; CI/CD is checked ONLY when CI/CD is working and public, otherwise verify locally and treat CI/CD as unavailable).
 4. **Automated Plan Consolidation:** Run `python 03-ai-scripts/20-plan-consolidator.py` to archive completed subtasks and update `.ai-memory/plans/readme.md`.

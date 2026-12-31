@@ -16,6 +16,7 @@ In distributed multi-agent workflows, developer workstations, and polyglot meta-
 4. **Pre-Commit Pooling / Pulling:** Repositories must pull latest remote tracking updates (`gitmap pull`, fallback `gitmap pull` (fallback `git pull origin <branch> --no-rebase`)) prior to committing dirty changes to prevent remote divergence and ensure local working trees reconcile cleanly.
 5. **Upstream Safety & Monotonic History:** Commits must be clean, atomic, and structured with conventional semantics (`chore(sync): ...`). Pushes must respect upstream tracking branches (`git push -u origin <branch>` when unbound) and never force-push or rewrite published Git history.
 6. **Mandatory Completion Invariant ("No Push = Not Done"):** If code is not committed to Git and pushed upstream to GitHub (main/master/tracking branch), the task is strictly considered INCOMPLETE and NOT DONE. Leaving uncommitted dirty changes or unpushed commits means the execution is unfinished and has failed.
+7. **Immediate Commit-When-Written Mandate (Multi-Agent / Multi-Instance):** Anytime code is written, commit it immediately — do NOT wait for perfection, blocked/OOM tests, or other agents'/instances' WIP to clear. Multiple agents and multiple instances can commit independently and incrementally (when parallel agents share a dirty repo, stage only your own explicit file paths instead of sweeping unrelated WIP with `git add -A`, and mark unverified tests honestly as `NOT DONE` / `IN_PROGRESS`).
 
 ---
 

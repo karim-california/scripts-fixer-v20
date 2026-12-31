@@ -173,7 +173,7 @@ flowchart LR
 
 ### 3.2 Terminal ASCII Tree Output Format
 
-When executed, `gitmap commit info <sha>` presents a clean Tokyo Night / ASCII tree:
+When executed, `gitmap commit info <sha>` presents a clean terminal palette / ASCII tree:
 
 ```
 Commit Information: dc8e0d8f342a1b9e5c704f2d6e8a10bc39f12345

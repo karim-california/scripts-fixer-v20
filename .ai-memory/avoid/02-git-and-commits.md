@@ -95,6 +95,23 @@ Allowed work:
 
 ---
 
+## Waiting to Commit Until Code Is Perfect or Tests/Other WIP Clear — TOTAL BAN
+
+🔴 **NEVER leave written code uncommitted waiting for perfection, blocked/deferred tests, or other agents'/instances' WIP to clear.**
+
+Forbidden:
+- ❌ Holding written code uncommitted because other plans/agents/instances have dirty or pre-staged WIP in the repo.
+- ❌ Skipping commits because a test is blocked by OOM/environment or because the code is not yet polished to perfection.
+- ❌ Running `git add -A` blindly across unrelated WIP owned by parallel agents or instances.
+
+Allowed work:
+- ✅ Anytime code is written, commit it immediately using explicit path staging (only your task's files, preserving any unrelated WIP untouched). Multiple agents and multiple instances may commit independently and incrementally.
+- ✅ Code does not have to be perfect on commit — document unverified or environment-blocked tests honestly (`NOT DONE` / `IN_PROGRESS` with blocker/run ID; never mark unrun tests `DONE`) and push promptly.
+
+---
+
+---
+
 ## SSH Public Key Masking & Clipboard Omission — TOTAL BAN
 
 🔴 **NEVER mask, redact, truncate, or censor SSH public keys, and NEVER omit automatic clipboard copying when `gitmap ssh` (or related SSH key inspection commands) is invoked.**

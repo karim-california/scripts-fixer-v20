@@ -11,7 +11,8 @@
 - **TOTAL BAN ON CRLF (`\r\n`):** Under no circumstances may any file contain Windows CRLF (`\r\n`).
 - **ALWAYS** enforce strict UNIX LF (`\n`) line endings across ALL files (`.go`, `.ts`, `.tsx`, `.py`, `.sh`, `.ps1`, `.json`, `.md`, `.yml`, `.yaml`, `.sql`, `.rs`, `.toml`, configs).
 - **MANDATORY INVARIANT:** It must ALWAYS be `\n`, NEVER `\r\n`. Never introduce, convert, or permit `\r\n` in any repository file.
-- **Git Config Enforcement:** `core.autocrlf=false` and `core.eol=lf` must remain globally and locally configured. All repos must include `.gitattributes` with `* text=auto eol=lf`.
+- **Git Config Enforcement:** `core.autocrlf=false` and `core.eol=lf` must remain globally and locally configured. All repos must include `.gitattributes` with `* text=auto eol=lf` and `.editorconfig` with `end_of_line = lf`.
+- **Automatic LF Rule (DO NOT Run `04-newline-fixer.py` After Edits):** Git (`core.autocrlf=false`, `core.eol=lf`), `.gitattributes` (`* text=auto eol=lf`), `.editorconfig` (`end_of_line = lf`), IDE `"files.eol": "\n"`, and `gitmap cpf/cbf/cfr/cpc` enforce LF automatically. **DO NOT** run `python 03-ai-scripts/04-newline-fixer.py --fix <file>` after routine edits. Reserve `04-newline-fixer.py` strictly for one-time legacy repository migration or explicit user request.
 - **Why:** Windows CRLF line endings break multi-platform builds, corrupt shell script execution (`\r: command not found`), cause noisy phantom git diffs across OS environments, fail CI/CD quality gates, break regex line matchers (`$`), and prevent string replacement tools from matching exact sequences.
 
 ---

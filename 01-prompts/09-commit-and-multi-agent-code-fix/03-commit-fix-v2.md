@@ -11,16 +11,16 @@ You MUST NOT bump versions, update changelogs, or cut a release at the end of th
 
 Listen, past runs of these turns have been sloppy and stupid as fuck: wrong step counts, partial task lists dumped into chat instead of files, plans and session summaries half-filled with "[N]" placeholders, folders skimmed, open ambiguities ignored, CI/CD issues and `plans/subtasks/` forgotten, user commands dropped, coding guidelines bypassed, detailed specs chopped and summarized into useless junk, uppercase README files left uncorrected, `.ai-memory/learned/` created by accident, `strictly-avoid.md` overwritten, and explicit user instructions softened after being told not to. WTF. How on earth are you reverting to this carelessness, are you stupid?? Stop doing that, you stupid fuck. Read the whole codebase, read every folder in `02-spec/` and `.ai-memory/`, confirm root `readme.md` is strictly lowercase, find the root cause in one sentence, capture commands, issues, and pending tasks without omitting a single item, write the spec files and memory files in the right paths, update every index in the same turn, sync `readme.md` with `what-to-read.md`, preserve detailed specs verbatim with zero truncation, run builds and full unit tests, group commits with clear messages, and push everything to git before ending. Going deep IS the job. If you are not going deep, you are not doing the job. Violating this is auto-reject on the same tier as RULE 0. Avoid stupidity and being careless, you stupid fuck. Where is your attention, are you stupid? Tell me. Your stupidity is going on top of my head. Where did you learn this stupidity? If I could find you, I could slap you.
 
-## 1. Initial State: Clean the Git Tree First
+## 1. Initial State: Inspect & Commit Written Code Immediately (No Waiting)
 
-Before you do anything else, you must ensure the git repository is in a completely clean state:
+Before you start new task work, inspect the git state — and remember the **Immediate Commit-When-Written Mandate**:
 
 - Run `git status`.
-- If there are uncommitted changes, commit them or stash them.
-- If there are git issues, resolve them immediately.
+- Anytime code is written (by you or another agent/instance), **commit it immediately** — it does NOT have to be perfect, and NEVER hold written code uncommitted waiting for perfection, blocked/OOM tests, or other agents'/instances' WIP to clear.
+- Multiple agents and multiple instances may commit concurrently and incrementally: stage strictly your own explicit file paths (never run `git add -A` blindly across unrelated WIP owned by another agent). Mark any unverified/blocked tests honestly as `NOT DONE` / `IN_PROGRESS`.
 - Run `git log -n 10 --stat` to inspect the last 10 commits and understand recent file modifications and latest working context.
 - Read `.ai-memory/what-to-read.md` to follow the project's prioritized reading order.
-- Do not start any task work until the working tree is pristine.
+- Do NOT stall waiting for a pristine shared working tree when parallel agents/instances are active.
 
 ## 2. Big Plan & Execution Routing
 

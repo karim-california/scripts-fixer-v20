@@ -94,7 +94,7 @@ When an AI receives a prompt to create a new page, it must execute this determin
 
 ```text
 STEP 1: SELECT THEME IDENTITY (from 16-theme-catalogue-and-palettes.md)
-  │  ├─ Developer / CLI Tool -> Select VS Code Dark+ or Tokyo Night
+  │  ├─ Developer / CLI Tool -> Select VS Code Dark+ or Obsidian Dark
   │  ├─ Cloud / AI Platform   -> Select Navy Blue & Purple (#0A0F1D + Electric Violet)
   │  ├─ Data / Observability  -> Select Plasma Sequential or RAG Diverging
   │  └─ Enterprise / Bespoke  -> Select Warm Editorial (#0B0A09 + Brand Amber)

@@ -35,8 +35,8 @@
 
 . **CRITICAL AI INSTRUCTION:** This `readme.md` file is the primary entry point for this directory. AI agents MUST read this file first before exploring other files in this folder.
 
-**Version:** 3.2.0
-**Updated:** 2026-04-16
+**Version:** 3.3.0
+**Updated:** 2026-11-29
 **AI Confidence:** Production-Ready
 **Ambiguity:** None
 
@@ -71,7 +71,8 @@ Consolidated error management specification covering error resolution/debugging,
 | 01 | [Error Resolution](./01-error-resolution/readme.md) | Debugging guides, retrospectives, verification patterns, cheat sheet, cross-reference diagram | 14 |
 | 02 | [Error Architecture](./02-error-architecture/readme.md) | Cross-stack 3-tier error handling, error modal, response envelope, apperror package, logging, notifications | 22 |
 | 03 | [Error Code Registry](./03-error-code-registry/readme.md) | Master registry, integration guide, schemas, scripts, templates, collision resolution, utilization report | 18 |
-| 04 | [Bug Recording](./04-bug-recording/readme.md) | Canonical bug record schema, capture → persist → surface pipeline, CLI/UI parity rule, blind-readiness audit | 4 |
+| 04 | [Bug Recording](./04-bug-recording/readme.md) | Canonical schema (`001`–`008` + `error-codes.json`), 10-step capture pipeline, presentation mode, 400-step roadmap, CLI/UI parity, `18250`–`18260` | 10 |
+| 05 | [Notifications](./05-notifications/readme.md) | Stacked dark-glass toast deck (`001`–`007`), `--ui-*` contrast tokens, 8-category Split-DB tree, `ErrorModal` escalation, `NOTIF-18300`–`18310` | 8 |
 
 > 📖 **Quick onboarding?** See [03-structure.md](./03-structure.md) for a full visual tree with role-based entry points.
 
@@ -106,7 +107,7 @@ Frontend detection logic MUST use HTTP status codes (2xx) as the primary indicat
 
 ### 4. Structured Error Architecture
 
-All errors use the three-tier architecture documented in [02-error-architecture/01-error-handling-reference.md](./02-error-architecture/02-error-handling-reference.md):
+All errors use the three-tier architecture documented in [02-error-architecture/02-error-handling-reference.md](./02-error-architecture/02-error-handling-reference.md):
 
 - **Tier 1:** Delegated Server (PHP/other) — structured error responses
 - **Tier 2:** Go Backend — `appfault` package with stack traces
@@ -277,7 +278,7 @@ This folder consolidates content previously located at:
 | Reference | Location |
 |-----------|----------|
 | Coding Guidelines | [../02-coding-guidelines/readme.md](../02-coding-guidelines/readme.md) |
-| Rust Error Handling | [../02-coding-guidelines/05-rust/02-error-handling.md](../02-coding-guidelines/05-rust/03-error-handling.md) |
+| Rust Error Handling | [../02-coding-guidelines/05-rust/03-error-handling.md](../02-coding-guidelines/05-rust/03-error-handling.md) |
 | Cross-Language Guidelines | [../02-coding-guidelines/01-cross-language/readme.md](../02-coding-guidelines/01-cross-language/readme.md) |
 | Database Conventions | [../04-database-conventions/readme.md](../04-database-conventions/readme.md) |
 | [03-structure.md](./03-structure.md) | Full visual tree |

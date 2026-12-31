@@ -20,6 +20,7 @@ If **any** file `02-*` through `75-*` disagrees with **this card (`00-`)** or Ca
 | **CSS Tooling** | Tailwind CSS + native CSS custom properties. Zero `!important` overrides (except `prefers-reduced-motion` reset). |
 | **Card Counts** | Peer cards per row: **`1`, `2`, or `4`**. `3` only for `data-card-reason="decision-trio"`. Split `5` items as `3 + 2`. Fact panel strictly `2x2`. |
 | **Framer Motion** | App UI uses pure CSS discrete transitions (`300ms`). Slide decks allow Framer Motion strictly under `<MotionConfig reducedMotion="user">`. |
+| **GSAP & Motion Video** | App UI follows this card (`transform: none` on hover/active). Non-hover choreography & frame-scrubbed video obey [`78-`](78-gsap-animation-timelines-and-scrolltrigger.md) + [`06-motion-video/`](06-motion-video/readme.md) (100% free plugins, `gsap.matchMedia()`). |
 
 ---
 
@@ -98,3 +99,4 @@ Mandatory kill switch: `@media (prefers-reduced-motion: reduce) { *, *::before, 
 | Notifications V2 & Timer | [`76-`](76-notifications-visibility-toast-timer-and-inline-alerts.md) | 5-tier matrix (blocking errors inline), Light+Dark WCAG AA tokens, visible `×`, `4s + 1s/10w`, hover/focus/tab-hidden pause, `role="status"`/`role="alert"`, 30s dedup, modal recession, `300ms` fade |
 | V2 Patterns & Clarity Test | [`77-`](77-v2-ui-patterns-concentric-radius-badges-table-actions-and-clarity-test.md) | 3-icons-1-menu tables, concentric radii, 4-color badges, success-is-a-system, `>= 3:1` input border, one-sun shadows, HTML 2026 primitives, `CL-01`–`CL-08` Clarity Test |
 | Automated Pixel & Clarity QA | [`05-spec`](../21-app/580-v2-uiux-kb-notification-system-clarity-test-and-gitmap-03s-ui-overhaul/05-clarity-test-suite-linter-fixes-and-playwright-gates-spec.md) | `npm run test:clarity` (`e2e/clarity-and-notifications.spec.ts`) + `python linter-scripts/check-design-system.py` at `1440x900` & `390x844`: `0` overflow, `0` overlap, `>= 4.5:1` text, `>= 3:1` input |
+| GSAP & Motion Video | [`78-`](78-gsap-animation-timelines-and-scrolltrigger.md) / [`06-`](06-motion-video/readme.md) | Free plugins only, compositor transforms, `useGSAP({ scope })` + `matchMedia()`, paused `.progress(frame / totalFrames)` for video |

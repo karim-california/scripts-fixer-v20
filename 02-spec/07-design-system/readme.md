@@ -1,5 +1,8 @@
 # AI-Adaptable Design System
 
+> [!IMPORTANT]
+> **Tier-1 Fast Entry (READ FIRST — especially Gemini Hydrogen Low):** Start with [`00-universal-ai-contract.md`](./00-universal-ai-contract.md) + [`tokens/universal-tokens.css`](./tokens/universal-tokens.css) + [`tokens/universal-tokens.json`](./tokens/universal-tokens.json), then load **only** the matching Tier-2 card below (`66`–`71`). Zero deletions inside `02-*` through `58-*`. Also see [`07-css-modularity.md`](./07-css-modularity.md). *(Note: prefix `42-` is intentionally shared by `42-slide-quiz-preview-chrome-and-default-shadows.md` and `42-slide-step-and-sound-system.md` for backward link stability.)*
+
 > **/goal** Master and enforce the architectural standards, specifications, and CI/CD validation rules for 07 Design System.
 > **/learn** Read the sequentially ordered specification files in this directory, follow the actionable CI/CD checklist, and apply mandatory rules before generating code.
 
@@ -18,7 +21,7 @@ Before authoring components or generating code, AI agents MUST read and master t
 - [ ] `/learn` **Phase 3: Multi-Theme Catalog & Machine-Readable Tokens**
   - Read [`16-theme-catalogue-and-palettes.md`](./16-theme-catalogue-and-palettes.md) — 8 distinct theme families.
   - Inspect [`tokens/design-tokens.json`](./tokens/design-tokens.json) & [`17-theme-tokens.json`](./17-theme-tokens.json) — Programmatic token data.
-  - Master [`tokens/theme-palette.less`](./tokens/theme-palette.less) — Parametric LESS mixins (**LESS is explicitly preferred over CSS**).
+  - Master [`tokens/theme-palette.less`](./tokens/theme-palette.less) — Historical LESS reference (CSS custom properties + Tailwind tokens are active per section below).
 - [ ] `/learn` **Phase 4: Materiality, Interactions & AI Training**
   - Read [`18-dark-mode-and-materiality.md`](./18-dark-mode-and-materiality.md) — 4-plane depth steps, grain overlays, progressive blur.
   - Read [`19-modern-motion-and-sliding-interactions.md`](./19-modern-motion-and-sliding-interactions.md) — Multi-card sliding carousels, reset loops.
@@ -104,15 +107,31 @@ Before authoring components or generating code, AI agents MUST read and master t
   - Read [`64-universal-ui-polish-mindmap-and-bug-recorder.md`](./64-universal-ui-polish-mindmap-and-bug-recorder.md) — Contrast dual tokens (`wp-exam`), `Apple-Dark`/`Apple-Light` slide tokens (`<= 2px` shadow blur), interactive Mind-Map Bezier contract, and Universal Bug Recorder `[data-recorder-ui="true"]` exclusion.
 - [ ] `/learn` **Phase 18: Spatial Breathing, Proximity & Typography Measure (additive — do not drop Phases 1–17)**
   - Read [`65-spatial-breathing-proximity-and-whitespace-ux.md`](./65-spatial-breathing-proximity-and-whitespace-ux.md) & [`ui-ux-spatial-breathing-and-whitespace.md`](../../.agents/rules/ui-ux-spatial-breathing-and-whitespace.md) — `30%–50%` negative space floor, Wertheimer `Outer >= 2× Inner` proximity, `Focal >= 2× Standard` isolation, Bringhurst `45–75ch` prose measure, subtract-before-squeezing, and native 6-point UX Breathing Audit.
-- [ ] `/learn` **Phase 19: Tier-1 Contract & Video-Extracted UI/UX KB Cards (`Plan 569` + `Plan 572`, additive — do not drop Phases 1–18)**
+- [ ] `/learn` **Phase 19: Tier-1 Contract, Component Cards (`66`–`71`) & Video-Extracted UI/UX KB (`72`–`75`) (`Plan 569` + `Plan 572`, additive — do not drop Phases 1–18)**
   - Read [`00-universal-ai-contract.md`](./00-universal-ai-contract.md) FIRST on every routine UI task (16 tokens, 6 motion primitives, Krug 7 rules, `z-index` ladder, quick rules table).
+  - Read Tier-2 cards as needed: [`66-app-shell-menus-and-sitemap.md`](./66-app-shell-menus-and-sitemap.md), [`67-kanban-board-and-pointer-dnd.md`](./67-kanban-board-and-pointer-dnd.md), [`68-notifications-toasts-and-banners.md`](./68-notifications-toasts-and-banners.md), [`69-glossy-buttons-tables-modals-and-states.md`](./69-glossy-buttons-tables-modals-and-states.md), [`70-slide-presentation-craft-contrast-and-glow-restraint.md`](./70-slide-presentation-craft-contrast-and-glow-restraint.md), [`71-bug-recorder-media-truth-gate.md`](./71-bug-recorder-media-truth-gate.md).
   - Read [`72-contrast-color-spacing-and-border-laws.md`](./72-contrast-color-spacing-and-border-laws.md), [`73-linear-density-iconography-and-ux-laws.md`](./73-linear-density-iconography-and-ux-laws.md), [`74-skeletons-speed-and-motion-catalog.md`](./74-skeletons-speed-and-motion-catalog.md), and [`75-css-units-typography-search-ux-and-f-pattern-layout.md`](./75-css-units-typography-search-ux-and-f-pattern-layout.md).
+- [ ] `/learn` **Phase 20: V2 UI/UX KB, Notification Visibility & 8-Point Clarity Test (`Plan 580`, additive — do not drop Phases 1–19)**
+  - Read [`76-notifications-visibility-toast-timer-and-inline-alerts.md`](./76-notifications-visibility-toast-timer-and-inline-alerts.md) — 5-tier notification matrix, light/dark parity, reading-time timer, hover/focus/tab-hidden pause, `role="status"`/`role="alert"`, universal 30s dedup, modal recession, `300ms` fade + `scaleX()`.
+  - Read [`77-v2-ui-patterns-concentric-radius-badges-table-actions-and-clarity-test.md`](./77-v2-ui-patterns-concentric-radius-badges-table-actions-and-clarity-test.md) — 3-icons-1-menu tables, concentric radii, 4-color badges, success-is-a-system, `3:1` input border, one-sun shadows, HTML 2026 primitives, curated `./assets/v2-examples/`, and executable `CL-01`–`CL-08` Clarity Test.
+- [ ] `/learn` **Phase 21: Flat Upload Logger, Inline-Editable Session Tables & Debug Recorder HUD (additive — do not drop Phases 1–20)**
+  - Read [`79-flat-upload-logger-inline-edit-and-recorder-hud-ux.md`](./79-flat-upload-logger-inline-edit-and-recorder-hud-ux.md) — flat architectural diagnostics modal & upload rows (no nested rounded boxes), top title header band, double-click inline rename & category picker, zero-underscore visible labels, single-checkmark status rule, single-row white floating recorder HUD, descriptive auto-naming, non-colliding short IDs, and 12-point low-tier AI self-audit.
+- [ ] `/learn` **Phase 22: GitHub Dark HC Menu Hygiene, Single-Line Sleep Mode & Notification Center UX (additive — do not drop Phases 1–21)**
+  - Read [`80-github-dark-hc-menu-hygiene-and-notification-ux.md`](./80-github-dark-hc-menu-hygiene-and-notification-ux.md) — approved `GitHub Dark HC` palette & Kanban/Instance hover tokens (banning `#40285e` Royal Violet defaults), 1-line Sleep Mode `[Moon][Off|2h|4h|8h]` RCA, Title Case headers, jargon ban, wider breathing spacing, flush Notification Center/Errors toolbar outside scroll container + Filter + right-aligned `[Push|Pull|Bug]` + split `Copy` + tooltips, `PORTAL_Z` hierarchy (`z-[100400]` > HUD `z-[90000]`), Cat MY `noValidate` auth forms, white minimized capture pill, and 12-point self-audit.
+- [ ] `/learn` **Phase 23: Obsidian Top-Glow Hover, Capsule Dividers & Right-Edge Alignment (additive — do not drop Phases 1–22)**
+  - Read [`81-obsidian-top-glow-capsule-alignment-and-menu-hygiene.md`](./81-obsidian-top-glow-capsule-alignment-and-menu-hygiene.md) — flat-rest Obsidian top-glow hairline hover restoration, mandatory `divide-x` capsule split dividers (banning `!border-0`), unified Notifications toolbar capsule, iconified row actions with `scrollbar-gutter: stable` right-edge alignment, uniform `h-7` row height & `rounded-full` count pills, popover dismissal contract, `#N` instance labels, and native `data-tauri-drag-region` drag handle isolation.
+- [ ] `/learn` **Phase 24: Inline Badge Alignment, Icon-Compact Viewport-Aware Menus, Resting HUD & Live Theme Builder (additive — do not drop Phases 1–23)**
+  - Read [`82-inline-badge-alignment-icon-compact-menus-and-live-builder.md`](./82-inline-badge-alignment-icon-compact-menus-and-live-builder.md) — `h-5`/`leading-none`/`rounded-[4px]`/`border`/`w-2.5 h-2.5` micro-badge contract (zero `scale-90`), icon-compacted tooltipped menus with viewport clamping + edge-flipping + capture-phase `mousedown`/`Escape` dismissal + unlayered CSS ban + navbar drag suppression, bottom-right `opacity-20` idle Capture HUD, and live Theme & Padding Builder contract (dynamic port `19527`).
+- [ ] `/learn` **Phase 25: Session/Track Two-State Hover Glow & Compact Icon+Tooltip Action Bars (additive — do not drop Phases 1–24)**
+  - Read [`83-session-track-two-state-hover-glow-and-compact-icon-bars.md`](./83-session-track-two-state-hover-glow-and-compact-icon-bars.md) — Obsidian `#181e29 -> #0e131b` rest plane (`0.18..0.32` hairline), `<= 20%` alpha hover glow (`transform: none`, `300ms`), white-on-white bleed ban, compact single-row icon+tooltip action bars with split dropdowns, and 5-point Playwright visual checklist.
+- [ ] `/learn` **Phase 26: Anti-Overwrapping, Flat Alignment, Compact Capsules & UI Hygiene Observer (additive — do not drop Phases 1–25)**
+  - Read [`84-anti-overwrapping-alignment-compact-capsules-and-ui-hygiene-observer.md`](./84-anti-overwrapping-alignment-compact-capsules-and-ui-hygiene-observer.md) — Sessions `#22` joined `28×26px` capsules (`border-left: 1px`, `0` gap, `6px` radius), Spec `83` 2-state glow (`0.32 -> 1` hairline, `<= 20%` rim), max 2 nested bordered planes, `<= 2px` alignment, zero double/clipped tooltips, distinct sibling SVG glyphs, and reusable `UHO-01..UHO-07` DOM observer + Playwright QA contract.
 
 ---
 
 ## Offered Design Systems & Multi-Theme Catalog
 
-The slide switcher has 8 themes. The procedure, the count, and the CSS are [`40-theme-switch.md`](./40-theme-switch.md). The 9 rows below are reference families. They are not the switcher. Do not add them to `data-theme` unless file 40 is edited with all six colors.
+The slide switcher has 8 themes. The procedure, the count, and the CSS are [`40-theme-switch.md`](./40-theme-switch.md). The 8 rows below are reference families. They are not the switcher. Do not add them to `data-theme` unless file 40 is edited with all six colors.
 
 | Short-Form ID | Theme Name | Base Ground | Accent | Mood & Best For |
 |:---|:---|:---|:---|:---|
@@ -122,7 +141,6 @@ The slide switcher has 8 themes. The procedure, the count, and the CSS are [`40-
 | `CORP-GOLD` | Corporate Gold | `#0f172a` | `#facc15` (Gold) / `#10b981` | High-authority corporate events, keynote presentations |
 | `CYBER-INDIGO`| Cyber Indigo Slate | `#030712` | `#6366f1` (Neon Indigo) | Dark-first developer dashboards, cyber security |
 | `VSCODE-DARK` | VS Code Modern Dark | `#1e1e1e` | `#007acc` (Editor Blue) | Code-heavy developer tools, IDE extensions |
-| `TOKYO-NIGHT` | Tokyo Night Storm | `#1a1b26` | `#bb9af7` (Magenta) | Modern developer portals, aesthetic CLI docs |
 | `ONEDARK-PRO` | One Dark Pro | `#282c34` | `#61afef` (Chalky Blue) | Syntax themes, terminal output documentation |
 | `WARM-PAPER`  | Warm Editorial Craft | `#fbf9f6` | `#ffad01` (Brand Amber) | Long-form reading, book publishers, research specs |
 
@@ -272,12 +290,28 @@ All animations and transitions prioritize **GPU-composited CSS3 transforms and o
 | 63 | [63-darkroom-slide-animations-preview-and-examples.md](./63-darkroom-slide-animations-preview-and-examples.md) | Slide Motion & Examples | 5-layer `resolveSlideTransitionConfig`, `NAMED_EASINGS`, `TitleSlide` `DELAY` cascade, `SlideSoundManager`, `data-reduce-motion` / `data-export-mode`, overlays, and examples |
 | 64 | [64-universal-ui-polish-mindmap-and-bug-recorder.md](./64-universal-ui-polish-mindmap-and-bug-recorder.md) | Mind-Map & Recorder | Contrast dual tokens (`wp-exam`), `Apple-Dark`/`Apple-Light` slide tokens, interactive Mind-Map Bezier contract, and Bug Recorder HUD exclusion |
 | 65 | [65-spatial-breathing-proximity-and-whitespace-ux.md](./65-spatial-breathing-proximity-and-whitespace-ux.md) | Spatial UX | `30%–50%` negative space floor, Wertheimer `2×` proximity, `2×` focal room, Bringhurst `45–75ch` measure, subtract-before-squeezing, UX audit |
-| 00b | [00-universal-ai-contract.md](./00-universal-ai-contract.md) | Tier-1 Contract | Single authoritative 16-token, 6-motion, Krug 7-rule, `z-index` ladder & Plan 572 quick-rules entry point |
+| 00b | [00-universal-ai-contract.md](./00-universal-ai-contract.md) | Tier-1 Contract | Single authoritative 16-token, 6-motion, Krug 7-rule, `z-index` ladder, Master Precedence Rule & Plan 572/580 quick-rules entry point |
+| 66 | [66-app-shell-menus-and-sitemap.md](./66-app-shell-menus-and-sitemap.md) | App Shell | App shell navigation, hover-free menus, compact dropdowns & sitemap |
+| 67 | [67-kanban-board-and-pointer-dnd.md](./67-kanban-board-and-pointer-dnd.md) | Kanban | 3–5 lane Kanban board with dual HTML5+Pointer DnD & keyboard reorder |
+| 68 | [68-notifications-toasts-and-banners.md](./68-notifications-toasts-and-banners.md) | Notifications | Unified 4-tier notification deck, MicroToast, progress banners & emergency bar |
+| 69 | [69-glossy-buttons-tables-modals-and-states.md](./69-glossy-buttons-tables-modals-and-states.md) | Controls | Obsidian glossy buttons, data tables, modals & empty/loading/error states |
+| 70 | [70-slide-presentation-craft-contrast-and-glow-restraint.md](./70-slide-presentation-craft-contrast-and-glow-restraint.md) | Slides | `1920x1080` slide craft, contrast play, `<= 0.20` glow cap & collision laws |
+| 71 | [71-bug-recorder-media-truth-gate.md](./71-bug-recorder-media-truth-gate.md) | Bug Recorder | 12-point media truth gate, CaptureBarrier, IHDR & SHA-256 dedup |
 | 72 | [72-contrast-color-spacing-and-border-laws.md](./72-contrast-color-spacing-and-border-laws.md) | Contrast & Layout | Robin Williams `1.5×`, `60/30/10` + Blur Test, `4/8/16/24/32/48` scale, Border Elimination + `3:1` input outline, Proximity Binding |
 | 73 | [73-linear-density-iconography-and-ux-laws.md](./73-linear-density-iconography-and-ux-laws.md) | Density & UX Laws | Linear 5 Decisions, ReUI `0px` sidebar alignment, 1-icon-set (`Iconoir`), 6 UX laws, Airbnb 5 search-sheet rules, unified button contract |
 | 74 | [74-skeletons-speed-and-motion-catalog.md](./74-skeletons-speed-and-motion-catalog.md) | Speed & Motion | 6 perceived-speed patterns (`CLS = 0` L->R skeletons, `1 KB` LQIP, `scaleX()`), reconciled ADOPTED vs BANNED micro-interactions |
 | 75 | [75-css-units-typography-search-ux-and-f-pattern-layout.md](./75-css-units-typography-search-ux-and-f-pattern-layout.md) | Units, Fonts, Search & F-Pattern | CSS unit decision matrix (`rem`/`%`/`vw`/`em`/`px`), typeface pairing (`Inter`/`Geist`/`Instrument Serif`/`Space Grotesk`), 5-fix search bar (`⌘K`, `150–200ms` debounce, 2-stage `Esc`), and Nielsen F-pattern layout rules |
+| 76 | [76-notifications-visibility-toast-timer-and-inline-alerts.md](./76-notifications-visibility-toast-timer-and-inline-alerts.md) | Notifications V2 | 5-tier matrix, light/dark WCAG AA tokens, reading-time timer, hover/focus/tab-hidden pause, `role="status"`/`role="alert"`, universal 30s dedup, modal recession, `300ms` fade + `scaleX()` |
+| 77 | [77-v2-ui-patterns-concentric-radius-badges-table-actions-and-clarity-test.md](./77-v2-ui-patterns-concentric-radius-badges-table-actions-and-clarity-test.md) | V2 Patterns & Clarity Test | 3-icons-1-menu tables, concentric radii, 4-color badges, success-is-a-system, `3:1` input border, one-sun shadows, HTML 2026 primitives, `./assets/v2-examples/`, executable `CL-01`–`CL-08` Clarity Test |
+| 78 | [78-gsap-animation-timelines-and-scrolltrigger.md](./78-gsap-animation-timelines-and-scrolltrigger.md) | GSAP Motion & Timelines | Free GSAP plugins, App-UI vs. video precedence, compositor-only tweens, `useGSAP`/`contextSafe`/`matchMedia()`, `ScrollTrigger.batch()`, `Flip`, `quickTo`, frame-scrubbed video renders |
+| 79 | [79-flat-upload-logger-inline-edit-and-recorder-hud-ux.md](./79-flat-upload-logger-inline-edit-and-recorder-hud-ux.md) | Upload Logger & HUD UX | Flat diagnostics modal & upload bar, double-click inline title/category editing, zero-underscore labels, single-checkmark status, floating white recorder HUD, descriptive auto-naming, and non-colliding short IDs |
+| 80 | [80-github-dark-hc-menu-hygiene-and-notification-ux.md](./80-github-dark-hc-menu-hygiene-and-notification-ux.md) | Palette, Menus & Notifications | Approved `GitHub Dark HC` palette & hover tokens, 1-line Sleep Mode RCA, Title Case & jargon ban, flush Errors toolbar + Filter + split `Copy` + tooltips, `PORTAL_Z` hierarchy, Cat MY `noValidate` auth forms & white minimized capture pill |
+| 81 | [81-obsidian-top-glow-capsule-alignment-and-menu-hygiene.md](./81-obsidian-top-glow-capsule-alignment-and-menu-hygiene.md) | Obsidian Hover & Capsules | Flat-rest Obsidian top-glow hover, `divide-x` split dividers (ban `!border-0`), unified Notifications capsule, `scrollbar-gutter: stable` right-edge alignment, uniform `h-7` rows, popover dismissal, `#N` labels & native drag handle isolation |
+| 82 | [82-inline-badge-alignment-icon-compact-menus-and-live-builder.md](./82-inline-badge-alignment-icon-compact-menus-and-live-builder.md) | Micro-Badges, Menus & Builder | `h-5`/`leading-none`/`rounded-[4px]`/`border`/`w-2.5` micro-badge contract (no `scale-90`), icon-compact viewport-aware menus, capture-phase `mousedown`/`Escape` dismissal, drag suppression, resting `opacity-20` Capture HUD & dynamic-port (`19527`) Theme Builder |
+| 83 | [83-session-track-two-state-hover-glow-and-compact-icon-bars.md](./83-session-track-two-state-hover-glow-and-compact-icon-bars.md) | Hover Glow & Icon Bars | Two-state Obsidian Session/Track hover glow (`#181e29 -> #0e131b`, `<= 20%` alpha rim, `transform: none`), white-on-white bleed ban, single-row icon+tooltip action bars & split dropdowns |
+| 84 | [84-anti-overwrapping-alignment-compact-capsules-and-ui-hygiene-observer.md](./84-anti-overwrapping-alignment-compact-capsules-and-ui-hygiene-observer.md) | UI Hygiene Observer | Joined `28×26px` capsules, flat non-nested cards (max 2 planes), `<= 2px` alignment, zero double/clipped tooltips, distinct sibling SVG glyphs, and `UHO-01..UHO-07` Playwright contract |
 | 05c | [05-bright-gold-tech/readme.md](./05-bright-gold-tech/readme.md) | Theme | Bright gold tech deck and website bands |
+| 06m | [06-motion-video/readme.md](./06-motion-video/readme.md) | Motion Video | Deterministic code-driven motion video pipeline (`01`–`05`): direction, engines, `video/facts.md`, `ffmpeg` perceptual QC, aspect templates |
 | 98 | [98-confidence-report.md](./98-confidence-report.md) | Meta | What an agent can build, and what it must refuse |
 | 02b | [02-ai-system-design/readme.md](./02-ai-system-design/readme.md) | Sub-System | AI-adaptable modern SaaS theme swapping and section blueprints |
 | 03b | [03-sweet-digs-design-system/readme.md](./03-sweet-digs-design-system/readme.md) | Sub-System | Sweet Digs HSL multi-theme architecture and zoom-free interaction suite |
@@ -326,8 +360,8 @@ Specifications `60` through `63` codify the reverse-engineered `darkroom-slidecr
 ┌─────────────────────────────────────────┐
 │       Component States                  │
 │  :hover, :focus, :active, .dark         │
-│  Transform, opacity, box-shadow shifts  │
-│  All driven by tokens + CSS3 transitions│
+│  Color, border, opacity, shadow (300ms) │
+│  transform: none on hover; CSS3 tokens  │
 └──────────────┬──────────────────────────┘
                │
                ▼

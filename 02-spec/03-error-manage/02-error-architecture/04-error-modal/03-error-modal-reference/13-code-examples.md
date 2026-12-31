@@ -4,7 +4,7 @@
 > **Version:** 3.0.0
 > **Updated:** 2026-11-15
 > **Canonical Go Implementations:** [`04-code/golang/examples/database_query.go`](../../../../../04-code/golang/examples/database_query.go) and [`04-code/golang/examples/workflow_service.go`](../../../../../04-code/golang/examples/workflow_service.go)
-> **Bug Recording Reference:** [`02-spec/03-error-manage/04-bug-recording/01-bug-record-schema-spec.md`](../../../../03-error-manage/04-bug-recording/01-bug-record-schema-spec.md)
+> **Bug Recording Reference:** [`02-spec/03-error-manage/04-bug-recording/001-bug-record-schema-spec.md`](../../../../03-error-manage/04-bug-recording/001-bug-record-schema-spec.md) and [`006-presentation-lightweight-mode-spec.md`](../../../../03-error-manage/04-bug-recording/006-presentation-lightweight-mode-spec.md)
 
 ---
 

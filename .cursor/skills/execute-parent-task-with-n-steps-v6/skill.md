@@ -343,6 +343,8 @@ GitMap is your **PRIMARY** acceleration engine. Banned ALL variants of `Get-Chil
 | **Rights & Security** | `gitmap rights status` / `gitmap rights confirm admin` | `gitmap rights` | SQLite Split-DB administrative permissions matrix for fleet tools |
 | **Screen Capture** | `gitmap screenshot [node] [--output <path>]` | `gitmap screen` | Cross-machine screenshot capture over SSH/SCP with Tokyo Night feedback |
 | **Line-Cap Linter** | `gitmap lines --max 300 -r <path>` | `gitmap lines` | Streaming line counter enforcing 300-line cap (exempts *.md & inventory JSON) |
+| **Tags, Purge & Multi-Forge** | `gitmap tag <query\|ls\|status\|rm\|purge\|compact-purge\|stats\|protect\|housekeeping\|desktop-sync> [--account <alias>] [--provider git\|gitlab\|github\|azure\|desktop] [--json]` (`gitmap azure ...`, `gitmap gitlab tags\|purge-tags\|compact-purge\|stats\|protect`, MCP `gitmap_tag`) | `gitmap tags` | Instant SemVer tag query, batch-40 remote deletion, orphan history compact, `defer` branch-protection restore, repo MB stats & scoped `--account` credentials |
+| **Repo Rebuild & Storage Reclaim** | `gitmap repo-rebuild <inspect\|lfs-backup\|extract\|sanitize\|build-orphan\|snapshot-meta\|delete-recreate\|push\|verify\|clean-cache\|run\|status> [--account <alias>] [--project <slug>] [--min-version <v>] [--dry-run] [--json]` (`gitmap gitlab rebuild ...`, MCP `gitmap_repo_rebuild`) | `gitmap rebuild` / `rbr` | LFS-safe 10-stage history reclaim, SSH `git archive` extract, manifest/author sanitization, `git repack -ad` + `fsck`, 3-interlock Forge delete-recreate, live `verify` & `reporebuild.db` resume |
 
 ### 🔍 Code & Symbol Search Protocol (TOTAL BAN ON `rg`, `ripgrep`, `Select-String`, `git grep`, `Get-ChildItem`, `dir`, `ls`)
 - **Anti-Pattern vs. Mandatory Replacement:**
@@ -365,6 +367,8 @@ GitMap is your **PRIMARY** acceleration engine. Banned ALL variants of `Get-Chil
   - ❌ `python -c "import json; ..."` or ad-hoc scripts to read JSONL transcripts -> ✅ `gitmap jsonl <path> [-s step] [-t type] [-q query]`
   - ❌ `python -c "import sqlite3; ..."` -> ✅ `gitmap agent task status`, `gitmap agent subtask ls`, `gitmap promptdb query ...`
   - ❌ Ad-hoc node/python one-liners to calculate line counts -> ✅ `gitmap lines <files|glob>`
+  - ❌ Bespoke PowerShell/glab/gh/az scripts to query/delete tags, toggle `allow_force_push`, run `/housekeeping`, or inspect remote refs/stats -> ✅ `gitmap tag <query\|status\|rm\|purge\|compact-purge\|stats\|protect\|housekeeping> [--account <alias>] [--provider gitlab\|github\|azure\|git\|desktop] [--json]` (or MCP `gitmap_tag`)
+  - ❌ Multi-GiB full `git clone`, `aria2c -j 12` bursts, `git gc --aggressive`, `git commit-tree` loops, or raw `glab api -X DELETE` for deploy-repo storage reclaim -> ✅ `gitmap repo-rebuild <inspect\|run\|status>` (or MCP `gitmap_repo_rebuild` + `repo_rebuild_runbook`) with `dry_run=true` first and `confirm_delete=<project-slug>` for delete-recreate
 - **TOTAL BAN (CRITICAL REPRIMAND):** Avoid using Python code or Node.js code for ad-hoc execution. Always use GitMap commands first. If a command does not exist in GitMap, implement it natively in GitMap or only use canonical pre-existing scripts from `03-ai-scripts/`. Never execute inline `python -c "..."` or temporary Node.js one-liners to manipulate files, normalize line endings, or parse logs.
 
 ---
