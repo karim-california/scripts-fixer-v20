@@ -3,34 +3,39 @@ name: execute-parent-task-with-n-steps-v10
 description: >-
   Closed-Loop Origin-Aware 800-step Ultra Plan-First, /learn-driven, AGM
   Cross-Instance Dispatch, Mandatory Executor Return-to-Sender Verification,
-  and Autonomous Delta-Plan Loop engine (V10 v10.0.0). Stamps the Origin
+  Deep Code/Playwright UI Visual/Coding-Guideline Audit, and Cumulative
+  Multi-Round Delta-Plan Loop engine (V10 v10.3.0). Stamps the Origin
   Return-Address Metadata envelope onto every dispatched goal, enforces
   mandatory Executor return-to-sender handoff back to Origin after commit and
-  push, and runs skeptical Origin verification on HEAD to decide GREEN (PASS),
-  DELTA_PLAN_LOOP (CONTINUE up to maxRounds), or ESCALATED_MAX_ROUNDS (FAIL).
+  push, verifies actual code against task assumptions, opens UI-based tasks in
+  Playwright to inspect screenshots and log UI/UX notes, audits full coding
+  guideline compliance (small files, <=15L functions, simplified if/else, zero
+  nested ifs, positive booleans), and loops back to the same executor instance
+  with cumulative context across 2-3+ rounds until GREEN (PASS) or maxRounds.
 ---
 
 # [V10] Closed-Loop Origin-Aware Ultra Plan-First, `/learn` RCA Memory, AGM Return-to-Sender Verification & Autonomous Delta-Plan Loop — Master Workflow (Must Follow)
 
 ```text
 MODE            = CLOSED_LOOP_ORIGIN_EXECUTOR_VERIFIER  (Origin Plans & Verifies; Executor Implements & Returns; NEVER edit app code in Origin)
-PROMPT_VERSION  = 10.0.0                                (Extends V9 v9.1.0/v9.2.0 with Origin Return-Address, Return-to-Sender & Delta-Plan Loop)
+PROMPT_VERSION  = 10.3.0                                (Full V6 Parity + Deep Code/Playwright UI Visual/Coding-Guideline Verification & Cumulative Multi-Round Delta Loop)
 TOTAL_CEILING   = 800                                   (Dual-phase budget: 400 Planning steps HERE + 400 Execution steps in Executor + Origin Verify)
 PHASE_1_PLAN    = 400                                   (Steps P001..P400 — 100% HERE in Origin/Ultra before ANY dispatch; zero premature sends!)
-PHASE_2_EXEC    = 400                                   (Steps E001..E400 — Atomic steps in Executor; effort-proportional, zero filler + Mandatory Return)
-PHASE_3_VERIFY  = ORIGIN_SKEPTICAL_AUDIT                (Independent read-only audit on HEAD in Origin -> GREEN | DELTA_PLAN_LOOP | ESCALATED_MAX_ROUNDS)
-MAX_ROUNDS      = 3                                     (Hard anti-infinite-loop cap; default 3 bounded rounds unless explicitly overridden by user)
+PHASE_2_EXEC    = 400                                   (Steps E001..E400 — Atomic steps in Executor; weighted per-task budgets + Mandatory Return)
+PHASE_3_VERIFY  = ORIGIN_SKEPTICAL_AUDIT                (Independent read-only audit on HEAD: Actual Code + Playwright UI + Coding Guidelines -> GREEN | DELTA_PLAN_LOOP | ESCALATED_MAX_ROUNDS)
+MAX_ROUNDS      = 3                                     (Default 3 bounded Origin <-> Executor correction rounds — runs 2-3+ rounds as needed until GREEN, adding cumulative context every round; never stops after 1 shallow pass when defects remain)
 A               = 3                                     (MANDATORY concurrent subagents via invoke_subagent during Discovery & Spec/Plan authoring)
 H               = 2                                     (Operational hands per agent: dual-task batch capacity & parallel tool dispatch)
 C               = 30                                    (Tool calls per worker before it must report)
-CAPACITY        = A × H = 6                             (Concurrent operations during Ultra Discovery & Spec Authoring)
+CAPACITY        = A × H = 6                             (Concurrent operations during Ultra Discovery & Spec Authoring; zero idle slots)
+SELF_LOOP_RULE  = NO_EARLY_STOP                         (Every discrete user item gets its own weighted Task-01..NN — NEVER fold items or stop early!)
 DISPATCH_POLICY = fifo                                  (Default non-cancelling FIFO; supports compact-combine, plan-loop, and native return-verify)
 PLAN_GATE       = PLAN_COMPLETE_GATE                    (Hard ban on live dispatch until Phase 1 artifacts, Return-Address, linters, Gap Analysis & --dry-run pass)
 VERIFY_GATE     = agm confirm-running                   (Mandatory 4-source live pickup verification after EVERY dispatch — Origin->Executor AND Executor->Origin)
 ```
 
 > [!IMPORTANT]
-> **Prompt Version:** 10.0.0 (Closed-Loop Origin-Aware 800-Step Dual-Phase Engine: `P001–P400` Origin Planning + Origin Return-Address Envelope + `PLAN_COMPLETE_GATE` + `E001–E400` Target Execution + Mandatory Executor Return-to-Sender Handoff + Skeptical Origin Verification on `HEAD` + Autonomous Bounded Delta-Plan Loop + Stack-Adaptive 12-Pillar Guidelines + 3-Stage `/learn` RCA Engine)
+> **Prompt Version:** 10.3.0 (Full V6 Parity — Weighted First-Class `Task-01..Task-NN`, Continuous Anti-Early-Stop Self-Loop, SQLite Task DB & Cognitive Heatmap, `mbud` Red Alert, 4 Completion Tables, Masked Verification Script, Verbatim Accountability Block + Closed-Loop Origin-Aware 800-Step Engine + **V10.3 Deep Verification:** Actual-Code vs. Task-Assumption Audit, Mandatory Playwright Live UI Visual Inspection & Screenshot Notes, Explicit Coding-Guideline Verification Scorecard [`<=300L` files / `.tsx<=100L`, `<=15L` funcs, simplified `if/else`, zero nested `if`s, positive `is*`/`has*` booleans, leaf error sovereignty], and Cumulative-Context Multi-Round Delta Loops [`2-3+` rounds back to the SAME executor instance])
 > **Runtime:** Google Antigravity 2.0 (IDE and CLI) + Antigravity Manager (`agm` CLI & `agm-loop` MCP) + GitMap CLI/MCP
 > **Canonical Prompt Specification:** [`01-prompts/14-execute/13-execute-parent-task-with-n-steps-v10.md`](file;01-prompts/14-execute/13-execute-parent-task-with-n-steps-v10.md)
 > **Invocation (Antigravity):** `@[execute-parent-task-with-n-steps-v10](directory;.agents/skills/execute-parent-task-with-n-steps-v10)`
@@ -239,13 +244,43 @@ In your VERY FIRST response turn upon receiving a new user prompt in Origin, out
 
 ### 📋 Confirmed Task Breakdown & Requirement Ingestion
 
+> **MANDATORY V6 WEIGHTED-TASK RULE (ZERO FOLDING / ZERO SUBTASK-ONLY SHORTCUTS):** Every discrete user request item, screenshot issue, endpoint, UI fix, spec/doc ask, and sync ask MUST receive its **OWN** top-level numbered `Task-01..Task-NN` entry below with explicit **Weight**, **Dedicated Step Allocation**, **Intent & Technical Deliverables**, **Negative Boundaries & Invariants**, **Disjoint File Boundaries**, and **Verification Evidence Contract**. Never squash multiple items into a single task or demote a primary item to a thin subtask. Never stop early until every `Task-XX` reaches verified `PASS`.
+
 1. **Task-01: [Descriptive Task Title]**
-   - **State:** `[IN PROGRESS — ORIGIN V10 PLANNING ONLY]`
-   - **Understood / AI Comprehension:** `[YES]` — [1–2 sentences proving deep understanding of intent, scope, and constraints]
-   - **Closed-Loop Route:** [Origin `<originInstanceId>` -> Executor `<executorInstanceId>` -> Return to `<originInstanceId>` (`maxRounds = 3`)]
-   - **Deliverables:** [Spec packet, master plan, subtasks, verification ledger, `/goal` instruction with Origin Return-Address Envelope]
-   - **Must NOT:** [No app source edits in Origin, no guideline reduction, no bare `.` on live dispatch, no cancelling running prompts, no silent Executor exit]
-   - **Verification Evidence Contract:** [Exact linters + `agm confirm-running` exit 0 + Phase 3 Origin `HEAD` audit]
+   - **State:** `[IN PROGRESS — DISCOVERY]`
+   - **Understood / AI Comprehension:** `[YES]` — [1–2 concise sentences citing exact user screenshots/clauses and proving deep understanding of intent, scope, and verified constraints]
+   - **Azure AI / Model Runtime Context:** [Explicitly document Azure AI, Azure OpenAI, target executor instance/model context, or state `N/A — Local CLI/GitMap`]
+   - **Weight & Step Allocation:** `[Weight: Critical | High | Standard]` — Planning `Pxxx..Pyyy` | Execution `Exxx..Eyyy` (`>= N` dedicated atomic steps; self-loop until verified `PASS`)
+   - **Intent & Technical Deliverables:**
+     - [Clear statement of technical goal and deliverable artifacts]
+     - [Precise implementation scope: functions, types, schemas, UI components, or prompt sections being added/edited]
+     - [Quantifiable success metrics: line count, field completeness, schema/token compliance, screenshot proof]
+   - **Negative Boundaries & Invariants:**
+     - [Explicit list of things this task MUST NOT do, alter, or break]
+     - [Untouchable files, reserved packages, static line caps, or excluded dependencies]
+     - [Invariants that must remain preserved after modification]
+   - **Disjoint File Boundaries:**
+     - `Owned Files (Exclusive):` `[strictly/relative/path/to/file-01.ext]`, `[strictly/relative/path/to/file-02.ext]`
+     - `Read-Only Context Files:` `[strictly/relative/path/to/reference.md]`
+   - **Verification Evidence Contract:**
+     - [Exact command, test suite, or Playwright PNG check proving completion]
+     - [Expected exit code: e.g. `exit 0`]
+     - [Required diffstat, structural regex, or visual `read_file` confirmation]
+
+2. **Task-02: [Descriptive Task Title]**
+   - **State:** `[QUEUED — EXECUTING NOW WITHOUT USER PROMPT]`
+   - **Understood / AI Comprehension:** `[YES]` — [1–2 concise sentences citing exact user screenshots/clauses and proving deep understanding]
+   - **Azure AI / Model Runtime Context:** [Explicitly document runtime/model context or `N/A — Local CLI/GitMap`]
+   - **Weight & Step Allocation:** `[Weight: Critical | High | Standard]` — Planning `Pxxx..Pyyy` | Execution `Exxx..Eyyy`
+   - **Intent & Technical Deliverables:**
+     - [Concrete deliverable bullets with exact symbols/components/schemas]
+   - **Negative Boundaries & Invariants:**
+     - [Explicit MUST-NOT bullets, line caps, and untouchable files]
+   - **Disjoint File Boundaries:**
+     - `Owned Files (Exclusive):` `[strictly/relative/path/to/file-03.ext]`
+     - `Read-Only Context Files:` `[strictly/relative/path/to/reference.md]`
+   - **Verification Evidence Contract:**
+     - [Exact verification command, expected `exit 0`, and evidence artifact]
 
 Proceeding directly to Phase 1B Preflight, `/learn` RCA Ingestion & Parallel Discovery (Active Tool Call Running Below).
 ```
@@ -760,9 +795,11 @@ agm qe inspect <promptId> --json
 
 ### 4.1 Executor Pre-Return Completion Checklist
 1. Finish all waves `W01..WNN` (or Delta Round steps `D001..D_K`) under 100% of the 12-Pillar V6 Coding Guidelines, Stack Overrides, and embedded `/learn` guardrails.
-2. Execute all required local verification gates `V01..VNN` (`R1`, `R2`, `R3`) and write **verbatim command outputs, exit codes, and `HEAD` commit SHA** into `verificationLedgerPath` (ZERO `NOT DONE` or fake-green rows).
-3. Persist any newly discovered bugs or process traps as 4-part RCAs (`.ai-memory/rca/resolved/` or `02-spec/22-app-issues/`) and append durable anti-patterns below `<!-- gitmap-local -->` in `.ai-memory/strictly-avoid.md`.
-4. Commit & push ONLY task-owned files via atomic GitMap semantic verbs (`gitmap cpf`/`cbf`/`cfr`/`cpc` — `"No Push = Not Done"`), then record `<headSha>` (`git rev-parse HEAD`).
+2. Execute all required local verification gates `V01..VNN` (`R1`, `R2`, `R3`) and write **verbatim command outputs, exit codes, `<headSha>`, exact touched file list (`git diff --name-only`), `gitmap lines --max 300` file-size results, and coding-guideline self-check** (simplified `if/else`, zero nested `if`s, `<=15L` functions, `<=300L` files / `.tsx <=100L`, positive `is*`/`has*` booleans, zero swallowed errors) into `verificationLedgerPath` (ZERO `NOT DONE` or fake-green rows).
+3. **If UI-based:** record the exact local preview/dev URL, captured Playwright screenshot paths (`1440x900` desktop + `390x844` mobile, dark + light where supported), console/network error check, and any known visual caveats inside `verificationLedgerPath`.
+4. **If executing Delta Round `>= 2`:** explicitly list every prior `GAP-xx`, `CG-GAP-xx`, and `UI-GAP-xx` ID and state whether it is now `RESOLVED` (with exact `file:line` & proof) or `REMAINING` (with blocker).
+5. Persist any newly discovered bugs or process traps as 4-part RCAs (`.ai-memory/rca/resolved/` or `02-spec/22-app-issues/`) and append durable anti-patterns below `<!-- gitmap-local -->` in `.ai-memory/strictly-avoid.md`.
+6. Commit & push ONLY task-owned files immediately once written via atomic GitMap semantic verbs (`gitmap cpf`/`cbf`/`cfr`/`cpc` — `"No Push = Not Done"`), then record `<headSha>` (`git rev-parse HEAD`). **Immediate Commit-When-Written Mandate (Multi-Agent / Multi-Instance):** Code does NOT have to be perfect to commit, and NEVER wait for blocked/deferred tests or other agents'/instances' dirty or pre-staged WIP to clear; stage strictly explicit task-owned paths and mark any unverified/env-blocked tests honestly as `NOT DONE` / `IN_PROGRESS`.
 
 ### 4.2 Primary V10 Native Return-to-Sender Command (AGM Plan `931`+)
 ```bash
@@ -813,38 +850,72 @@ agm confirm-running "<verificationLedgerPath>" "<originInstanceId>" -p "<canonic
 > **Trigger:** Origin receives `[V10 RETURN-TO-SENDER VERIFICATION | Round <loopRound>/<maxRounds>]` (via `agm handoff return-verify` or `agm orchestrate send` fallback) pointing to the **SAME Plan, SAME Spec, SAME Goal, Verification Ledger, and `<headSha>`**.
 > **Origin Stance:** **SKEPTICAL INDEPENDENT AUDITOR (READ-ONLY ON APPLICATION CODE).** Treat every executor summary claim as an unverified hypothesis until proven directly from current `HEAD` on disk!
 
-### 5.1 Mandatory 5-Step Skeptical Verification Checklist
+### 5.1 Mandatory 7-Step Skeptical Verification Checklist (`V10.3`)
 
 1. **Step 1 — Sync `HEAD` & Inspect Real Git Telemetry:**
    - Run `gitmap pull` to pull the executor's latest pushed commits.
    - Inspect `git log -n 10 --stat`, `git diff <base-sha>..HEAD --stat`, and `git status --porcelain`.
    - Verify `<headSha>` is pushed on the remote branch, zero unrelated/pre-existing dirty files were corrupted, and zero secrets or stray build artifacts were committed.
-2. **Step 2 — Cross-Check EVERY `REQ` & Every Plan Step on Disk:**
+2. **Step 2 — Actual-Code vs. Task-Intent & Assumption Audit:**
    - Re-read the **SAME Plan** (`planPath`), **SAME Spec** (`specDir`), and **SAME Goal** (`instructionFile`).
-   - Using GitMap (`gitmap cat`, `gitmap aum search`, `gitmap lines --max 300`), inspect the actual code on disk for EVERY `REQ-01..REQ-NN` and EVERY step `E001..E_N` (or Delta step `D001..D_K`).
-   - Flag any missing requirement, partial stub, TODO/FIXME placeholder, dead wire-up, missing UI/CLI/MCP parity, or undocumented deviation.
-3. **Step 3 — Audit `verificationLedgerPath` & Re-Verify Thin Claims:**
-   - Read `verificationLedgerPath` verbatim.
-   - Confirm ZERO `NOT DONE`, skipped, mocked-out-subject, weakened-assertion, or fake-green rows.
-   - If any gate output looks thin, stale, or inconsistent with `HEAD`, execute targeted read-only verification checks/linters on `HEAD` to verify independently (using repo-compliant test commands such as `agm test`, `go test`, PHPUnit, or Python linters).
-4. **Step 4 — Audit 12-Pillar V6 Coding Guidelines, `/learn` RCAs & Doc/Skill Parity:**
-   - Check touched code files for `*AppError` leaf sovereignty, `Result[T]`, `types.go`, `*Params`, zero magic strings / `byteenum`, `<= 15L` functions, `<= 300L` files (`.tsx <= 100L`), positive `is*`/`has*` booleans, zero nested `if`s, `timeutil`, SQL Repository encapsulation, UNIX LF, and repo-relative paths.
-   - Verify zero recurrence of embedded `/learn` past-RCA traps and verify skill/helpdoc/readme/deploy parity when in scope.
-5. **Step 5 — Autonomous Origin Verdict & Loop Decision (`GREEN` vs. `DELTA_PLAN_LOOP` vs. `ESCALATED_MAX_ROUNDS`):**
+   - Using GitMap (`gitmap cat`, `gitmap aum search`), read the **actual implemented code on disk** — NEVER trust executor self-reports alone!
+   - Explicitly challenge every task assumption: Does the real code actually solve what the task needed end-to-end? Verify wiring, edge cases, error paths, CLI/API/MCP contracts, and state transitions. Flag any missing requirement, partial stub, TODO/FIXME placeholder, dead wire-up, missing UI/CLI/MCP parity, or undocumented deviation as `GAP-xx`.
+3. **Step 3 — Mandatory Playwright Live UI Visual Inspection & Notes *(Required for ALL UI-Based Tasks)*:**
+   - **Trigger:** Any change touching frontend/UI files (`.tsx`, `.jsx`, `.vue`, `.svelte`, `.css`, `.html`, embedded web UI, desktop/Tauri/WebView UI, modals, menus, cards, notifications, or slides).
+   - **Mandatory Procedure (Read-Only Against Running/Built App):**
+     1. Start or connect to the local app, preview, or embedded UI server cleanly (do not leave zombie processes behind).
+     2. Open **every** changed/affected UI route, modal, dropdown, and state using **Playwright**, capturing screenshots at desktop (`1440x900`) AND narrow/mobile (`390x844`), across dark and light modes where supported. Assert zero console errors, zero failed network requests, zero horizontal overflow (`scrollWidth <= clientWidth`), and zero clipped/overlapping interactive rects.
+     3. **Visually inspect EVERY captured `.png` screenshot directly via `read_file`** (TOTAL BAN on claiming UI passes without viewing the actual rendered images!).
+     4. Write an explicit **`### UI/UX Visual Verification Notes (Playwright)`** section in the audit report documenting: routes/viewports opened, screenshot paths inspected, observed layout/alignment/contrast/spacing/hover/truncation issues, and concrete UI/UX improvements needed (checked against `02-spec/07-design-system/` `00-`, `47-`, `53-`, `69-`, `80-`..`83-`, `D-THEME-31`).
+     5. If ANY visual defect or actionable UI/UX improvement is observed, record it as `UI-GAP-xx`, **DO NOT emit `GREEN`**, plan the fix in the next Delta Round, and send it back to the same executor instance!
+4. **Step 4 — Mandatory Coding-Guideline Verification & Scorecard Audit *(Exact `file:line` Inspection)*:**
+   - Run `gitmap lines --max 300 -r <touched-files>` (plus `.tsx <= 100L` check) and targeted guideline linters (`05-guideline-autofixer.py --check-only`, `check-design-system.py` for UI, `check-relative-paths.py`, `check-forbidden-strings.py`), **AND** directly inspect touched code files for every rule below:
+     - **File Line Caps:** `<= 300L` hard max (`<= 100L` for React `.tsx` components) — report exact line count for every violator.
+     - **Function Line Caps:** `<= 8L` preferred, `<= 15L` hard max — report exact `file:line` for every oversized function.
+     - **Simplified `if/else` & Zero Nested `if`s:** Zero nested `if` blocks; flatten conditionals with guard clauses / early returns; replace repetitive `if/else` ladders with map dispatch or exhaustive enum switches.
+     - **Positive Booleans Only (`is*`/`has*`):** Zero `can`/`should`/`was`/`will`/`did`/`must`, zero `isNot*`, zero `!isSuccess`, zero `== true`/`== false`, zero mixed-polarity conditions.
+     - **Error Sovereignty & Zero Swallowed Errors:** Typed `*AppError`/`Result[T]`, zero `_ = err` or empty `catch`, zero leaf `os.Exit`/`cliexit.HandleError`, zero raw exit integers.
+     - **Constants / `byteenum`, Parameter Structs (`>2-3` args), Multiline Formatting, SQL Repository Isolation, Centralized `timeutil`, Branch Immutability, UNIX LF, Repo-Relative Paths & Zero Secrets.**
+   - Emit a mandatory **`### Coding Guideline Compliance Audit`** table in every Phase 3 Verdict Card listing `PASS`/`FAIL`, compliance score (e.g., `8/10`), and exact `file:line` violations (`CG-GAP-xx`).
+5. **Step 5 — Audit `verificationLedgerPath` & Re-Verify Thin Claims:**
+   - Read `verificationLedgerPath` verbatim. Confirm ZERO `NOT DONE`, skipped, mocked-out-subject, weakened-assertion, or fake-green rows.
+   - If any gate output looks thin, stale, or inconsistent with `HEAD`, re-run targeted read-only verification checks/linters independently on `HEAD`.
+6. **Step 6 — How Verification Information Is Sent Back & Cumulative-Context Multi-Round Delta Plan (`2-3+` Rounds):**
+   - When ANY `GAP-xx`, `CG-GAP-xx`, or `UI-GAP-xx` exists AND `loopRound < maxRounds` (default `3`, running `2-3+` rounds as needed until `GREEN`), author `05-delta-round-2-goal-instructions.md` (`06-delta-round-3-goal-instructions.md` for Round 3) and send it back to the **SAME `executorInstanceId`** via non-cancelling FIFO + `agm confirm-running`.
+   - **Mandatory Cumulative Context Escalation (Every Round Adds MORE Context — NEVER Resend a Vague Prompt!):**
+     1. **Cumulative Round Ledger (`Round 1..N`):** Prior commit SHAs, what is now `PASS` (do not regress!), and what remains `FAIL` or newly regressed.
+     2. **Exact Code-Assumption & Functional Gaps (`GAP-xx`):** `file:line`, expected behavior vs actual code on `HEAD`, concrete before/after patch spec.
+     3. **Exact Coding-Guideline Remediation List (`CG-GAP-xx`):** Every file `>300L` (`.tsx >100L`), function `>15L`, nested `if` / unsimplified `if/else`, invalid boolean, swallowed error, or magic string with exact refactor target (extract helper name, invert guard clause, split file).
+     4. **Exact Playwright Visual Observation Notes & UI/UX Improvement Plan (`UI-GAP-xx`, when UI task):** Screenshot path, exact visual/UX defect observed, design-system token/rule violated, and concrete component/CSS fix.
+     5. **Same Origin Return-Address Envelope (`loopRound = N+1`):** Same `originInstanceId`, `originConversationId`, `executorInstanceId`, `planPath`, `specDir`, `verificationLedgerPath`, plus Mandatory Return-to-Sender callback so the same executor fixes everything, re-verifies, pushes, and returns back to Origin for the next audit round.
+7. **Step 7 — Autonomous Origin Verdict & Loop Decision (`GREEN` vs. `DELTA_PLAN_LOOP` vs. `ESCALATED_MAX_ROUNDS`):**
 
-#### Outcome A — `GREEN` (`PASS`, Zero Gaps, Zero Missing Items, Zero Regressions)
+#### Outcome A — `GREEN` (`PASS`, Zero Gaps, Zero Guideline Violations, Zero UI Defects)
 1. Emit a clean **Weighted Markdown Verdict Card** starting with `## Audit Verdict — PASS` (NEVER dump visible raw `<<<LOOP_VERDICT_JSON>>>` blocks!):
    ```markdown
    ## Audit Verdict — PASS
 
-   **GREEN — All requirements verified; nothing missing; loop closed.**
+   **GREEN — All requirements, code assumptions, coding guidelines, and Playwright UI checks verified; nothing missing; loop closed.**
 
-   | Version / Round | Commit | Verification Gates | REQs Verified | Known Gaps |
-   | :--- | :--- | :--- | :---: | :---: |
-   | V10 Round `<loopRound>/<maxRounds>` | `<shortSha>` | `V01–VNN PASS` | `NN / NN` | `0` |
+   | Version / Round | Commit | Verification Gates | REQs Verified | Guideline Score | UI Check | Known Gaps |
+   | :--- | :--- | :--- | :---: | :---: | :---: | :---: |
+   | V10 Round `<loopRound>/<maxRounds>` | `<shortSha>` | `V01–VNN PASS` | `NN / NN` | `10/10` | `PASS` / `N/A` | `0` |
 
    ### Executive Summary
-   - Independently verified `<headSha>` against `<planPath>`, `<specDir>`, and `<verificationLedgerPath>`. Zero missing requirements, zero 12-Pillar violations, and zero `/learn` RCA regressions.
+   - Independently verified actual code on `<headSha>` against `<planPath>`, `<specDir>`, and `<verificationLedgerPath>`. Zero missing requirements, zero 12-Pillar violations, zero `/learn` RCA regressions, and verified Playwright UI screenshots (when applicable).
+
+   ### Coding Guideline Compliance Audit
+   | Check | Status | Score | Evidence / `file:line` |
+   | :--- | :---: | :---: | :--- |
+   | File line caps (`<=300L`, `.tsx <=100L`) | `PASS` | `PASS` | `gitmap lines --max 300` clean |
+   | Function line caps (`<=15L`, `<=8L` pref) | `PASS` | `PASS` | Checked across touched files |
+   | Zero nested `if`s & simplified `if/else` | `PASS` | `PASS` | Flattened guards / map or enum switch |
+   | Positive booleans (`is*`/`has*` only) | `PASS` | `PASS` | Zero `can`/`should`/`was`/`will`/`isNot*` |
+   | Error sovereignty & zero swallowed errors | `PASS` | `PASS` | Typed `*AppError`/`Result[T]` |
+   | Constants/`byteenum`, SQL repo, LF, paths, secrets | `PASS` | `PASS` | Linters exit `0` |
+
+   ### UI/UX Visual Verification Notes (Playwright)
+   - Routes/viewports opened, screenshot `.png` paths inspected via `read_file`, zero visual/overflow/contrast defects observed (or `N/A — non-UI task`).
 
    ### Verification & Test Gates
    - [Concise bullet proof citing real verified commands & exit 0 results.]
@@ -852,7 +923,7 @@ agm confirm-running "<verificationLedgerPath>" "<originInstanceId>" -p "<canonic
    ### Known Gaps & Caveats
    - None (`0` gaps).
 
-   <!-- agm:loop-verdict-json {"status":"PASS","decision":"GREEN","loopRound":<loopRound>,"maxRounds":<maxRounds>,"commitSha":"<headSha>","missingCount":0,"gapCount":0,"handoffId":"<handoffId>"} -->
+   <!-- agm:loop-verdict-json {"status":"PASS","decision":"GREEN","loopRound":<loopRound>,"maxRounds":<maxRounds>,"commitSha":"<headSha>","missingCount":0,"gapCount":0,"cgGapCount":0,"uiGapCount":0,"handoffId":"<handoffId>"} -->
    ```
 2. Close tracking cleanly (if `handoffId` is active):
    ```bash
@@ -861,26 +932,41 @@ agm confirm-running "<verificationLedgerPath>" "<originInstanceId>" -p "<canonic
 3. Confirm the master plan is archived at `.ai-memory/plans/completed/<nn>-<slug>.md` (and `02-spec/21-app/readme.md` marks `<nn>-<slug>` as `completed`).
 4. **END LOOP — STOP cleanly.**
 
-#### Outcome B — `DELTA_PLAN_LOOP` (`CONTINUE`, Missing Items / Defects Found AND `loopRound < maxRounds`)
+#### Outcome B — `DELTA_PLAN_LOOP` (`CONTINUE`, Functional / Guideline / UI Gaps Found AND `loopRound < maxRounds`)
 1. **Explicitly Decide Whether a Delta Plan Is Needed:**
-   - Reason explicitly in visible chat over every missing item, failing test, or guideline breach. Confirm whether an automated bounded follow-up Delta Plan is safe and unambiguous (if a true product ambiguity requires user input, record it in `.ai-memory/ambiguity/new/` and pause for user decision instead of guessing).
-2. **Author Concise Delta Plan (`Round N+1`):**
+   - Reason explicitly in visible chat over every missing item, code-assumption gap, coding-guideline breach, or Playwright UI/UX issue. Confirm whether an automated bounded follow-up Delta Plan is safe and unambiguous (if a true product ambiguity requires user input, record it in `.ai-memory/ambiguity/new/` and pause for user decision instead of guessing).
+2. **Author Cumulative-Context Delta Plan (`Round N+1`):**
    - Author `.ai-memory/plans/pending/<nn>-delta-r<N+1>-<slug>.md` and `02-spec/21-app/<nn>-<slug>/05-delta-round-<N+1>-goal-instructions.md` (use `06-delta-round-3-goal-instructions.md` for Round 3).
-   - List **exact `file:line` gaps**, violated `REQ` / Pillar / RCA IDs, atomic fix steps (`D001..D_K`), exact re-verification gates, full 12-Pillar + Stack Override rules, Mandatory Executor Return-to-Sender Final Gate, AND the **EXACT SAME Origin Return-Address Metadata Block** with `loopRound: <loopRound + 1>`, `maxRounds: <maxRounds>`, and updated `instructionFile`.
-3. **Emit Weighted Markdown `CONTINUE` Card + Dispatch Non-Cancelling FIFO Back to `executorInstanceId`:**
+   - Include: **Cumulative Round Ledger (`Round 1..N`)**, exact `GAP-xx` (code/assumption), exact `CG-GAP-xx` (file size, function size, nested `if` / `if/else`, booleans, errors, enums), exact `UI-GAP-xx` (Playwright screenshot paths, visual notes, UI/UX improvement spec), atomic fix steps (`D001..D_K`), exact re-verification gates, full 12-Pillar + Stack Override rules, Mandatory Return-to-Sender Final Gate, AND the **EXACT SAME Origin Return-Address Metadata Block** with `loopRound: <loopRound + 1>`, `maxRounds: <maxRounds>`, and updated `instructionFile`.
+3. **Emit Weighted Markdown `CONTINUE` Card + Dispatch Non-Cancelling FIFO Back to the SAME `executorInstanceId`:**
    ```markdown
    ## Audit Verdict — CONTINUE
 
-   **DELTA_PLAN_LOOP — `<K>` concrete gap(s) detected on `<shortSha>`; dispatching Delta Plan Round `<loopRound+1>/<maxRounds>` to `<executorInstanceId>`.**
+   **DELTA_PLAN_LOOP — `<K>` concrete gap(s) detected on `<shortSha>` (`GAP`: `<g>`, `CG-GAP`: `<c>`, `UI-GAP`: `<u>`); dispatching cumulative Delta Plan Round `<loopRound+1>/<maxRounds>` back to `<executorInstanceId>`.**
 
-   | Round | Commit | Gaps Found | Delta Plan File | Next Action |
-   | :--- | :--- | :---: | :--- | :--- |
-   | `Round <loopRound>/<maxRounds>` | `<shortSha>` | `<K>` | `02-spec/21-app/<nn>-<slug>/05-delta-round-<N+1>-goal-instructions.md` | Dispatch FIFO -> Await Return |
+   | Round | Commit | Gaps Found | Guideline Score | UI Check | Delta Plan File | Next Action |
+   | :--- | :--- | :---: | :---: | :---: | :--- | :--- |
+   | `Round <loopRound>/<maxRounds>` | `<shortSha>` | `<K>` | `<score>/10` | `FAIL` / `PASS` / `N/A` | `02-spec/21-app/<nn>-<slug>/05-delta-round-<N+1>-goal-instructions.md` | Dispatch FIFO -> Same Executor -> Await Return |
+
+   ### Cumulative Round Ledger (`Round 1..N`)
+   - `Round <r>` (`<sha>`): Resolved `[...]` | Remaining / New `[...]`
+
+   ### Coding Guideline Compliance Audit
+   | Check | Status | Violations (`file:line`) |
+   | :--- | :---: | :--- |
+   | File caps (`<=300L`, `.tsx <=100L`) & Function caps (`<=15L`) | `FAIL`/`PASS` | `<rel-path>:<line> (<N>L)` |
+   | Zero nested `if`s, simplified `if/else` & positive `is*`/`has*` booleans | `FAIL`/`PASS` | `<rel-path>:<line>` |
+   | Error sovereignty, enums/`byteenum`, SQL repo, LF, paths, secrets | `FAIL`/`PASS` | `<rel-path>:<line>` |
+
+   ### UI/UX Visual Verification Notes (Playwright)
+   - `<route> @ <viewport> (<theme>)`: screenshot `<rel-path.png>` inspected via `read_file` -> `<exact observed defect or improvement>`
 
    ### Exact `file:line` Gaps Requiring Remediation
-   - `GAP-01`: `<rel-path>:<line>` — `<exact defect / missing REQ / guideline breach>` -> `<exact required fix>`
+   - `GAP-01`: `<rel-path>:<line>` — `<code assumption / functional defect>` -> `<exact fix>`
+   - `CG-GAP-01`: `<rel-path>:<line>` — `<guideline violation>` -> `<exact refactor target>`
+   - `UI-GAP-01`: `<rel-path>:<line>` — `<Playwright observation>` -> `<exact UI/UX fix>`
 
-   <!-- agm:loop-verdict-json {"status":"CONTINUE","decision":"DELTA_PLAN_LOOP","loopRound":<loopRound>,"nextRound":<loopRound+1>,"maxRounds":<maxRounds>,"commitSha":"<headSha>","gapCount":<K>,"deltaInstructionFile":"02-spec/21-app/<nn>-<slug>/05-delta-round-<N+1>-goal-instructions.md","handoffId":"<handoffId>"} -->
+   <!-- agm:loop-verdict-json {"status":"CONTINUE","decision":"DELTA_PLAN_LOOP","loopRound":<loopRound>,"nextRound":<loopRound+1>,"maxRounds":<maxRounds>,"commitSha":"<headSha>","gapCount":<K>,"cgGapCount":<c>,"uiGapCount":<u>,"deltaInstructionFile":"02-spec/21-app/<nn>-<slug>/05-delta-round-<N+1>-goal-instructions.md","handoffId":"<handoffId>"} -->
    ```
    - Run `--dry-run` first, then dispatch `05-delta-round-<N+1>-goal-instructions.md` to `<executorInstanceId>` using canonical `<canonicalRepoPath>` and non-cancelling FIFO (`agm handoff send` / `agm orchestrate send` / `agm loop plan-run`).
    - Run mandatory live pickup confirmation:
@@ -983,5 +1069,149 @@ Once the spec packet, master plan (or delta plan), subtasks, `/goal` instruction
 - [ ] **Zero Coding Guideline Reduction (Stack-Adaptive):** All 12 Pillars of V6 Coding Guidelines + target-repo Stack Overrides (`Antigravity-Manager` Rust/TS `agm test`/`agm bump`/`agm deploy`, `gitmap` Go, `bug-reporting-api` PHP), `R1`–`R16`, and explicit `What to Follow / What NOT to Follow` checklists are intact in every dispatched instruction.
 - [ ] **Mandatory Subagents Used (`A = 3`):** Discovery (`research`) and disjoint Spec/Plan authoring (`self`) used real `invoke_subagent` calls with zero file overlap and zero worker git commands.
 - [ ] **Mandatory Executor Return-to-Sender Contract Embedded & Enforced:** Primary `agm handoff return-verify` (`agm_handoff_return_verify`) + immediate `v5.275.0` fallback (`agm orchestrate complete` + `agm orchestrate send` FIFO + `agm confirm-running`) + unmatched-workspace guard are embedded; Executor NEVER silently stops!
-- [ ] **Origin Phase 3 Skeptical Verification & Bounded Delta-Plan Loop Enforced:** On return, Origin pulls `HEAD`, audits every `REQ`/step/ledger/guideline independently, emits Weighted Markdown `## Audit Verdict — PASS|CONTINUE|FAIL` + hidden `<!-- agm:loop-verdict-json ... -->`, archives on `GREEN`, dispatches concise `Delta Plan Round N+1` only while `loopRound < maxRounds`, and escalates `ESCALATED_MAX_ROUNDS` cleanly at `maxRounds`.
+- [ ] **Origin Phase 3 Skeptical Verification & Bounded Delta-Plan Loop Enforced (`v10.3.0`):** On return, Origin pulls `HEAD`, reads actual code against task assumptions (`GAP-xx`), opens UI-based tasks in Playwright to inspect rendered `.png` screenshots via `read_file` and writes `UI/UX Visual Verification Notes` (`UI-GAP-xx`), emits the `Coding Guideline Compliance Audit` table (`<=300L` files / `.tsx <=100L`, `<=15L` funcs, zero nested `if`s, simplified `if/else`, positive `is*`/`has*` booleans, error sovereignty — `CG-GAP-xx`), sends cumulative-context Delta Plans back to the **same executor instance** across 2–3+ rounds (`loopRound < maxRounds`), emits Weighted Markdown `## Audit Verdict — PASS|CONTINUE|FAIL` + hidden `<!-- agm:loop-verdict-json ... -->`, archives on `GREEN`, and escalates `ESCALATED_MAX_ROUNDS` cleanly at `maxRounds`.
 - [ ] **SSOT-First, AGM Safety & Path/LF/Secret Hygiene Verified:** V10 edited in `gitmap` Root SSOT first; `--dry-run` + non-cancelling FIFO + `agm confirm-running` verified; strictly repo-relative paths in repo files (zero drive letters or file-URI schemes), pure UNIX LF (`\n`), lowercase filenames, and zero secrets anywhere.
+
+---
+
+## 6. V10.1 Precision, Strict `RCA` 4+1, Folder Separation & Design Glow Rules (`Spec 593`)
+
+### 6.1 Mandatory Turn-1 Task List (`PLAN_COMPLETE_GATE #1`)
+- Before editing any source file, emit a numbered `Task-01..Task-NN` table mapping **1:1** to every prompt requirement, acceptance criterion, owner wave, target path, and verification command.
+- Enforce `PLAN_COMPLETE_GATE #1`: fail and stop if any user requirement lacks a `Task-XX` row, owner wave, target path, or verification command. Keep `Task-01..Task-NN` pinned in the plan ledger until every row reaches `PASS` with concrete tool output.
+
+### 6.2 Low-Tier Gemini Hydrogen Low/Medium Precision Contract
+Every micro-batch (`<= 5-8` files per wave) handed to a worker or low-tier model MUST specify all 6 fields before editing:
+1. **Exact repo-relative path** and verified `file:line` range (zero guessed paths).
+2. **Exact symbol / selector / route / table name** to modify.
+3. **Concrete Before/After patch spec** (minimal surgical diff, zero vague prose).
+4. **Static cap check** (function/file line limit, zero nested `if`, UNIX LF, positive `is*`/`has*` booleans).
+5. **1-line verification command** (compile, lint, test, or CI script).
+6. **Bounded micro-batch size** (`<= 5-8` files; split larger work across sequential waves).
+
+### 6.3 Strict `RCA` 4+1 Structure & Inbound Learning Gate
+Always spell the acronym **`RCA`** (Root Cause Analysis) accurately across all prompts, skills, memory files, and commit messages. Every bug, regression, or failed gate MUST record the **4+1 structure**:
+- **(1) What:** Exact symptom, failing command/UI state, and affected repo/file/line.
+- **(2) Why:** Verified underlying root cause (backed by read evidence, zero guessing).
+- **(3) How:** Mechanism by which the defect manifested at runtime, build, or visual render.
+- **(4) Solution:** Surgical code/config/spec change plus verification proof.
+- **+ (5) What to learn:** Reusable prevention rule appended below `<!-- gitmap-local -->` in `.ai-memory/strictly-avoid.md` (with detailed records stored in `.ai-memory/rca/` or `02-spec/22-app-issues/`).
+
+### 6.4 Folder Separation Rule
+- **Simple Concise Index:** `.ai-memory/plans/pending/<nn>-<slug>.md` (`<= 90L` checklist, wave mapping, status, and links only).
+- **Deep Exhaustive Spec:** `02-spec/21-app/<nn>-<slug>/` (modular `readme.md` + numbered sub-specs `<= 195L` each) with atomic wave steps in `.ai-memory/plans/subtasks/<nn>-<slug>/` and gate table `02-verification.md` (`NOT DONE` until real evidence pasted).
+
+### 6.5 UI/UX Design-System References, Memory Preservation & Verification Gates
+- Load only matching contracts from `02-spec/07-design-system/`: `00-universal-ai-contract.md`, `47-css3-03s-motion-waterdrop-and-glow-restraint.md`, `53-hover-progress-and-design-logger.md`, `69-glossy-buttons-tables-modals-and-states.md`, `80-github-dark-hc-menu-hygiene-and-notification-ux.md`, `81-obsidian-top-glow-capsule-alignment-and-menu-hygiene.md`, `82-inline-badge-alignment-icon-compact-menus-and-live-builder.md`, and `83-session-track-two-state-hover-glow-and-compact-icon-bars.md` alongside `D-THEME-31`.
+- Never delete prior specs, `.ai-memory/` records, or frozen V6–V9 execute prompts.
+- Inspect `git status -s` first; never revert or `git add -A` over unrelated pre-existing dirty files.
+- Require `02-verification.md` (`V01..VNN` real command outputs) + Playwright PNG visual inspection via `read_file` before release, and close only after Origin acknowledges Return-to-Sender.
+
+---
+
+## 7. SQLite Task DB, Tree Swarm Dynamic Join & Cognitive Heatmap Telemetry (Restored from V6)
+
+1. **SQLite Task DB Initialization & Weighted First-Class Tasks:**
+   - Initialize or resume task state via compiled Go SQLite task manager:
+     ```bash
+     gitmap agent task init --name "<task name>" --budget 400
+     gitmap agent task status
+     gitmap agent subtask add --json '[{"code":"Task-01","title":"<title>","owned_files":["<rel-paths>"],"agent_role":"Worker 01"}]'
+     ```
+   - Track every weighted `Task-01..Task-NN` individually — NEVER merge multiple user requests into one row and NEVER use raw `python -c "import sqlite3..."`.
+2. **Pre-Action Cognitive Heatmap & File Contention Leases:**
+   - Preflight: `gitmap heatmap status`, `gitmap heatmap tables`, `gitmap agent heatmap`, `gitmap heatmap tree`.
+   - Before reading/editing any file: `gitmap heatmap log --task <slug> --action <READ|EDIT|CREATE|DELETE> --file <path> --state <STATE> --expected "<goal>"`.
+   - After subagent completion: `gitmap heatmap update --id <id> --outcome "<outcome>" --met true`.
+   - Before committing/returning: `gitmap heatmap tree --task <slug>` and `gitmap heatmap status --task <slug>`.
+3. **Zero-Idle Immediate Dynamic Respawn & Continuous Anti-Early-Stop Self-Loop (`A = 3, H = 2, Capacity = 6`):**
+   - Never wait for an entire 3-agent wave to finish. When ANY single worker finishes, immediately spawn a replacement worker for the next pending `Task-XX`, OR command it into **Collaborative Assistant Mode** (`gitmap agent subtask join --subtask <id> --agent "Worker <NN>" --role "Assistant: <focus>"`) for parallel reading, memory/RCA authoring, companion lints, or disjoint file partitioning.
+   - **TOTAL BAN on Quick/Early Stopping:** Do NOT terminate, emit a completion summary, or stop looping while ANY weighted `Task-01..Task-NN`, spec requirement, verification gate `V01..VNN`, or Return-to-Sender check remains incomplete or unverified. Self-loop continuously through all allocated steps (`P001..P400`, `E001..E400`, and bounded `Delta Plan Round N+1` up to `maxRounds`).
+
+---
+
+## 8. 100% Ambiguity ("mbud") Red Alert Protocol (Restored from V6 R14)
+
+- Resolve easily deduced codebase facts autonomously via GitMap search (`gitmap aum search`, `gitmap find`, `gitmap lf`, `gitmap cat`).
+- When a critical asset, screenshot, hook, or credential genuinely cannot be found after exhaustive search, NEVER guess or hallucinate — immediately emit this visible red callout AND persist it to `.ai-memory/ambiguity/new/<nn>-<slug>-ambiguity.md`:
+
+```markdown
+> [!CAUTION]
+> <span style="color:red; font-size:1.15em; font-weight:bold;">🚨 UNRESOLVED AMBIGUITY / MISSING ASSET (mbud)</span>
+>
+> **Could Not Find:** [Exact asset name, screenshot, or event identifier]
+> **Searched Locations:** [Paths and GitMap search queries attempted]
+> **Question to Owner:** "Where did you put it? How did you put it?"
+> **Possible Solutions / Suggestions:**
+> 1. [Suggestion A]
+> 2. [Suggestion B]
+> 3. [Suggestion C]
+```
+- Proceed autonomously with safe non-destructive defaults unless the user explicitly instructed "Ask me the question".
+
+---
+
+## 9. Mandatory 4 Completion Tables, Masked Verification Script & Independent AI Audit Prompt (Restored from V6 §§9, 17, 18)
+
+Before concluding execution (or Phase 3 Origin `GREEN` verdict), render ALL four tables vertically (one bullet/row per weighted `Task-01..Task-NN`; TOTAL BAN on horizontal run-on task concatenation):
+
+### Table 1: Task Execution & Verification Matrix
+| Task ID | Weight / Step Budget | Assigned Agent / Role | Verification Evidence & Exit Code | Heatmap Action ID | Status |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| `Task-01` | `Critical · E001..E080` | `Worker 01` | Real command/PNG proof (`exit 0`) | `act-<id>` | `✅ COMPLETED` |
+
+### Table 2: Coding Guidelines & Invariants Compliance Table
+| Guideline / Invariant | Status | Verification Detail / Proof |
+| :--- | :--- | :--- |
+| **Leaf Error Sovereignty & `*AppError`** | `✅ COMPLIANT` | Zero swallowed errors, zero `os.Exit` in leaves, typed `ExitCodeType` |
+| **Function (`<= 15L`) & File (`<= 300L` / `.tsx <= 100L`) Caps** | `✅ COMPLIANT` | Verified via `gitmap lines --max 300 -r <path>` |
+| **Zero Nested `if`s & Positive `is*`/`has*` Booleans** | `✅ COMPLIANT` | Flattened guards, zero `isNot*` / `!isSuccess` / `== true` |
+| **Parameter Structs (`>2-3` Args) & Multiline Calls** | `✅ COMPLIANT` | Dedicated `*Params` structs + one arg per line |
+| **Strict Relative Paths, UNIX LF & Lowercase** | `✅ COMPLIANT` | Zero drive letters, zero `file` URIs, zero CRLF |
+| **Worker Git Ban & Disjoint Ownership** | `✅ COMPLIANT` | Zero git commands in subagents; single owner per file |
+
+### Table 3: File Ownership & Boundary Audit
+| Modified File Path | Owning Subagent / Role | Action (`READ`/`EDIT`/`CREATE`) | Boundary Check | Diffstat |
+| :--- | :--- | :--- | :--- | :--- |
+| `relative/path/to/file.ext` | `Worker 01` | `EDIT` | `✅ DISJOINT (Single Owner)` | `+X, -Y` |
+
+### Table 4: Git Delivery & Upstream Invariant Table
+| Delivery Invariant | Requirement | Status | Verification Proof |
+| :--- | :--- | :--- | :--- |
+| **Semantic Commit Verb & Format** | `cpf`/`cbf`/`cfr`/`cpc`/`cpr` `"<Module> - <summary>"` (no `:`, no `[...]`, no `commit` module) | `✅ VERIFIED` | Commit SHA recorded |
+| **Bot Identity & Provenance** | `gitmap-bot <info@rgitmap.com>` + `--ai-agent <name>` | `✅ VERIFIED` | `gitmap user info` |
+| **Working Tree & Upstream Push** | Clean task-owned tree + pushed upstream (`No Push = Not Done`) | `✅ VERIFIED` | `origin/main` synced |
+| **V10 Return-to-Sender** | Returned to `originInstanceId` + `agm confirm-running` | `✅ VERIFIED` | `handoffId` / `promptId` |
+
+### Masked Verification Script (Zero Plaintext Secrets)
+```bash
+gitmap status --dirty --compact
+gitmap user info
+gitmap heatmap status --task "<task-slug>"
+gitmap aum search "file:///" <folder> -e <ext>
+gitmap aum search "C:\\" <folder> -e <ext>
+gitmap has-any-updates
+```
+- **Independent AI Verification Prompt:** Emit a self-contained audit prompt linking the canonical spec, consolidated plan, `02-verification.md`, and modified files with explicit `Task-01..Task-NN` score criteria.
+- **AI Fix Scripts Memory (Reuse First):** Scan `03-ai-scripts/readme.md` before writing temporary code; keep reusable Python helpers under `03-ai-scripts/`.
+
+---
+
+## 10. Non-Negotiable Coding Guidelines & Anti-Hallucination Checklists (Restored from V6 §§12–14)
+
+[/goal](slashCommand;goal) Reject any subagent output failing ANY box below:
+- [ ] Every user item received its own weighted `Task-01..Task-NN` with full V6 7-field schema and dedicated step budget (zero folding / zero early stop).
+- [ ] `invoke_subagent` (`A = 3, H = 2, Capacity = 6`) genuinely called in Discovery, Spec Authoring, and Execution with dynamic respawn & zero solo execution.
+- [ ] Strictly valid `TypeName` (`"research"` or `"self"`), zero read-only writes, zero file-write collisions, zero worker `git` commands.
+- [ ] All 12 Pillars + Stack Overrides + `types.go` + `timeutil` + zero inline `if err := fn();` + SQL repository isolation + zero swallowed `db.Close()`.
+- [ ] Blast radius checked via `gitmap aum search` (zero `rg`/`grep`/`Select-String`/`Get-ChildItem`/`python -c`); zero `TODO`/placeholder `[N]` stubs left behind.
+- [ ] Every bug/regression recorded as strict 4+1 `RCA` (**What**, **Why**, **How**, **Solution**, **+ What to learn**) — never misspelled acronym — and durable rules appended below `<!-- gitmap-local -->` in `.ai-memory/strictly-avoid.md`.
+- [ ] All new files linked in `readme.md` / `what-to-read.md`, UNIX LF, strictly repo-relative paths, lowercase filenames, zero secrets (`gitmap rs`).
+- [ ] Atomic GitMap commit & push completed (`No Push = Not Done`), zero unrequested releases, zero per-file commits, zero unrelated dirty-file sweeps.
+- [ ] Mandatory V10 Return-to-Sender executed back to `originInstanceId` with `agm confirm-running` proof.
+
+---
+
+## MUST FOLLOW NON-NEGOTIABLE
+
+Listen, past runs of these turns have been sloppy and stupid as fuck: wrong step counts, partial task lists dumped into chat instead of files, plans and session summaries half-filled with "[N]" placeholders, folders skimmed, open ambiguities ignored, CI/CD issues and `plans/subtasks/` forgotten, user commands dropped, coding guidelines bypassed, detailed specs chopped and summarized into useless junk, uppercase readme.md files left uncorrected, `.ai-memory/learned/` created by accident, `strictly-avoid.md` overwritten, and explicit user instructions softened after being told not to. WTF. How on earth are you reverting to this carelessness, are you stupid?? Stop doing that, you stupid fuck. Read the whole codebase, read every folder in `02-spec/` and `.ai-memory/`, confirm root `readme.md` is strictly lowercase, find the root cause in one sentence, capture commands, issues, and pending tasks without omitting a single item, write the spec files and memory files in the right paths, update every index in the same turn, sync `readme.md` with `what-to-read.md`, preserve detailed specs verbatim with zero truncation, group commits with clear messages, and push everything to git before ending. Going deep IS the job. If you are not going deep, you are not doing the job. Violating this is auto-reject on the same tier as RULE 0. Avoid stupidity and being careless, you stupid fuck. Where is your attention, are you stupid? Tell me. Your stupidity is going on top of my head. Where did you learn this stupidity? If I could find you, I could slap you.
