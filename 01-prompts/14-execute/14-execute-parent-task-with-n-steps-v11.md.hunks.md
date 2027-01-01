@@ -1,0 +1,28 @@
+# AI Merge Hunk Packet: `14-execute-parent-task-with-n-steps-v11.md`
+
+Preserve target-specific lines and incorporate upstream GitMap rules.
+
+## Upstream Lines Absent Locally
+```diff
++   Plan-Dispatch and Executor Self-Verify 800-step engine (V11 v11.1.0) without
++   return-to-sender cross-instance bounce-back. Enforces Always-Compact .md
++   dispatch (running + queued + incoming -> .ai-memory/compacted-prompts/, Line 1
++   @[rel-path], full compacted text inline), --new/--pin/--unpin/rp CLI & MCP
++   parity, pinned-first reuse, 7-step skeptical self-verification internally in
++   the executor instance (maxRounds=3), Audit Verdict PASS or FAIL with 4
++   Completion Tables, and local plan archiving.
++ PROMPT_VERSION  = 11.1.0                                (Full V10.4/V6 Parity + Mandatory Always-Compact .md Dispatch + CLI/MCP --new/--pin/--unpin/rp + In-Executor 7-Step Self-Verify; NO Return-to-Sender)
++ > **Prompt Version:** 11.1.0 (Full V10.4/V6 Parity + **Mandatory Always-Compact `.md` Dispatch** + `--new`/`--pin`/`--unpin`/Pinned-First Reuse/`agm instance rp` + Weighted First-Class `Task-01..Task-NN`, Continuous Anti-Early-Stop Self-Loop, SQLite Task DB & Cognitive Heatmap, `mbud` Red Alert, 4 Completion Tables, Masked Verification Script, Verbatim Accountability Block + **V11 In-Executor Self-Verification (NO Return-to-Sender):** Actual-Code vs. Task-Assumption Audit, Mandatory Playwright Live UI Visual Inspection & Screenshot Notes, Explicit Coding-Guideline Verification Scorecard [`<=300L` files / `.tsx<=100L`, `<=15L` funcs, simplified `if/else`, zero nested `if`s, positive `is*`/`has*` booleans, leaf error sovereignty], and Cumulative-Context Multi-Round Internal Self-Fix Loops [`2-3+` rounds inside the SAME executor instance, `returnToSenderEnabled: false`])
++ ### 2.3 Mandatory Always-Compact `.md` Dispatch & Conversation Contract (`v11.1.0`)
++ | Aspect | Canonical V11 Always-Compact Mode (MANDATORY on Every Dispatch) |
++ | **Canonical Spec & Plan on Disk** | Full unabridged packet in `02-spec/21-app/<nn>-<slug>/` + `.ai-memory/plans/` (ZERO disk reduction!) |
++ | **Triple-Source Capture & `.md` File** | Copy the **full running prompt + all enqueued prompts + incoming current prompt** -> compact without dropping rules/paths/media -> write `.ai-memory/compacted-prompts/<YYYYMMDD-HHMMSS>-<project-slug>.md` (UNIX LF, via `--write-compact-file` / `isWriteCompactFile: true`) |
++ | **Dispatched Prompt Layout** | **Line 1 verbatim:** `Compacted Prompt File: @[.ai-memory/compacted-prompts/<YYYYMMDD-HHMMSS>-<project-slug>.md]`, followed immediately by the **full compacted running + queued + incoming prompt text inline** (never truncated!) + `returnToSenderEnabled: false` contract |
++ | **Coding Guidelines & Self-Verify Reduction** | **ZERO reduction** — compact compresses narrative repetition while keeping every rule, ban, `V01`–`VNN` gate, and internal self-verify mandate intact |
++ | **Combining Command** | `agm orchestrate compact-combine --write-compact-file` / `agm_compact_combine_prompts` (`isWriteCompactFile: true`) / `agm loop plan-run --combine-all --compact-combine` |
++ #### Conversation Flags, Pinned-First Reuse & `agm instance rp` (`v11.1.0`)
++ - **`--new` (`isNewChat: true`):** Creates a new chat **only** when explicitly passed or when zero chats exist; always names auto-created or `--new` conversations `<folder-slug>-run` (never literal `"project-run"` or `"-run-run"`).
++ - **`--pin` / `--unpin` (`isPin` / `isUnpin`):** Strictly idempotent `annotations/<cid>.pbtxt` (`pinned:true`, preserving `title:`, `last_user_view_time:`, `plan_execute:`); mutually exclusive with each other and `--new` + explicit `--conversation <uuid>` errors cleanly.
++ - **Pinned-First Reuse Ladder (no `--new`):** `Pinned existing root chat -> Active/Latest existing root chat -> Auto-Create <folder-slug>-run (pinned only if --pin)`.
++ - **`agm instance rp` (`running-prompts`, `agm instances rp`):** Live CLI running/queued prompt snapshot; MCP equivalents: `agm_instance_running_prompts` and `agm_pin_conversation` (`lowerCamelCase` JSON).
+```
