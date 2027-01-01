@@ -37,7 +37,7 @@ VERIFY_GATE     = agm confirm-running                   (Mandatory 4-source live
 > **Invocation (Cursor):** `@[execute-parent-task-with-n-steps-v11](directory;.cursor/skills/execute-parent-task-with-n-steps-v11)`
 > **Companion Skills (Read Before Acting):**
 > - `@[execute-parent-task-with-n-steps-v10](directory;.agents/skills/execute-parent-task-with-n-steps-v10)` *(frozen V10 reference — do NOT edit)* — Prior closed-loop return-to-sender engine superseded only when self-verify / no-return mode (V11) is selected
-> - `@[agm-cross-instance-handoff](directory;.agents/skills/agm-cross-instance-handoff)` — `agm handoff` (`agm ho`) direct A->B send, pull-output, plan-and-send, and bounded roundtrip
+> - `@[agm-cross-instance-handoff](directory;.agents/skills/agm-cross-instance-handoff)` — `agm handoff` (`agm ho`) direct A->B one-way dispatch (V11 disables return-to-sender callbacks)
 > - `@[agm-loop-planner-supervisor](directory;.agents/skills/agm-loop-planner-supervisor)` — `agm loop plan-run`, `plan-loop`, `history-intel`, `observe-memory`, `backup-plans`, `supervise-*`, Weighted Markdown verdicts
 > - `@[agm-orchestrator-mcp-cli](directory;.agents/skills/agm-orchestrator-mcp-cli)` — AGM 100+ tool MCP/CLI, `orchestrate`, `compact-combine`, `confirm-running`, `stop-running`, `instance-health`
 > - `@[agm-pev-pipeline](directory;.agents/skills/agm-pev-pipeline)` — `agm pev` single-pass Plan -> Execute -> Verify with silent/daemon wait-owner credit savings
@@ -57,10 +57,10 @@ VERIFY_GATE     = agm confirm-running                   (Mandatory 4-source live
 
 [/learn](slashCommand;learn) **Crystal-Clear 3-Stage Learning Loop (Inbound -> Embedded -> Outbound):**
 1. **Inbound `/learn` (Before Planning):** Actively read `.ai-memory/strictly-avoid.md`, `.ai-memory/avoid/` (`00`..`06`), `.ai-memory/what-to-read.md`, `.ai-memory/coding-guidelines.md`, past RCAs in `.ai-memory/rca/` and `02-spec/22-app-issues/`, and `agm loop history-intel` / `observe-memory`. Extract every relevant historical failure, regression trap, and prohibited anti-pattern BEFORE designing the architecture.
-2. **Embedded `/learn` (Inside the Dispatched `/goal` & Delta Instructions):** Translate every relevant past RCA and `strictly-avoid` rule into an explicit `## /learn — Past Mistakes & Never-Repeat Guardrails` block inside every generated `/goal` and Delta Round prompt (`Because of <RCA-ID / file>, NEVER do <bad pattern>; ALWAYS do <safe pattern>`). The downstream executor starts with full institutional memory and zero blind spots.
+2. **Embedded `/learn` (Inside the Dispatched `/goal` Instructions):** Translate every relevant past RCA and `strictly-avoid` rule into an explicit `## /learn — Past Mistakes & Never-Repeat Guardrails` block inside every generated `/goal` prompt (`Because of <RCA-ID / file>, NEVER do <bad pattern>; ALWAYS do <safe pattern>`). The downstream executor starts with full institutional memory and zero blind spots.
 3. **Outbound `/learn` (Persisted by Executor After Execution & Audited by Origin):** Instruct the downstream executor that any newly uncovered bug, unexpected failure, or recurring trap MUST be documented as a 4-part RCA in `.ai-memory/rca/resolved/<nn>-<slug>.md` (CI/CD or process failures) or `02-spec/22-app-issues/<nn>-<slug>.md` (application bugs), durable anti-patterns MUST be appended cleanly below `<!-- gitmap-local -->` in `.ai-memory/strictly-avoid.md` (NEVER overwriting existing rules and NEVER creating rogue `.ai-memory/learned/` clutter), and skill gaps may be proposed via `agm loop skill-enhance <runId> --skill <rel-skill-path> --dry-run --json`.
 
-[/plan](slashCommand;plan) Perform exhaustive, grounded, file-and-line-cited planning in the Origin/Ultra instance BEFORE dispatching anything. Every target file, symbol, struct, enum, SQL repository method, error wrapper, test file, verification command, and Return-Address field must be verified on disk via GitMap (`gitmap aum search`, `gitmap find`, `gitmap lf`, `gitmap cat`) and AGM (`agm orchestrate whoami --json`, `git rev-parse --show-toplevel`) so even a low-tier executor model can implement the entire plan in one shot and return verification cleanly back to Origin.
+[/plan](slashCommand;plan) Perform exhaustive, grounded, file-and-line-cited planning in the Origin/Ultra instance BEFORE dispatching anything. Every target file, symbol, struct, enum, SQL repository method, error wrapper, test file, verification command, and V11 Self-Verification Contract field (`returnToSenderEnabled: false`) must be verified on disk via GitMap (`gitmap aum search`, `gitmap find`, `gitmap lf`, `gitmap cat`) and AGM (`git rev-parse --show-toplevel`) so even a low-tier executor model can implement, self-verify locally across Phase 3, and close cleanly in one run with ZERO Return-to-Sender.
 
 ---
 
@@ -163,7 +163,7 @@ Even though Origin does NOT execute implementation code, Origin MUST still obey 
      - `Spec Author 01` (`TypeName: "self"`): Owns `02-spec/21-app/<nn>-<slug>/readme.md` and `01-architecture-and-rca-learn-spec.md`.
      - `Spec Author 02` (`TypeName: "self"`): Owns `02-spec/21-app/<nn>-<slug>/02-component-contracts-and-data-spec.md` and `03-verification-and-testing-spec.md`.
      - `Spec Author 03` (`TypeName: "self"`): Owns `.ai-memory/plans/pending/<nn>-<slug>.md` and `.ai-memory/plans/subtasks/<nn>-<slug>/{00-start-here.md, 01-waves-execution-guide.md, 02-verification.md}`.
-     - **Lead Orchestrator (Origin Root Node):** Synthesizes the complete, unabridged `/goal` AI Execution Instruction (`02-spec/21-app/<nn>-<slug>/04-goal-ai-execution-instructions.md`) with the stamped Origin Return-Address Envelope and Mandatory Return-to-Sender Final Gate, updates shared indexes (`02-spec/21-app/readme.md`, `.ai-memory/plans/readme.md`), runs validation linters, executes AGM discovery + dispatch + `agm confirm-running`, and finishes cleanly in Origin (NO Return-to-Sender expected)!
+     - **Lead Orchestrator (Origin Root Node):** Synthesizes the complete, unabridged `/goal` AI Execution Instruction (`02-spec/21-app/<nn>-<slug>/04-goal-ai-execution-instructions.md`) with the stamped V11 Self-Verification Contract (`returnToSenderEnabled: false`, NO Return-to-Sender), updates shared indexes (`02-spec/21-app/readme.md`, `.ai-memory/plans/readme.md`), runs validation linters, executes AGM discovery + dispatch + `agm confirm-running`, and finishes cleanly in Origin (NO Return-to-Sender expected)!
 - **SUBAGENT CRASH PREVENTION:**
   - `TypeName` MUST strictly be `"research"` (read-only) or `"self"` (read-write). NEVER put custom names in `TypeName`; put them in `Role`.
   - NEVER command a `"research"` subagent to write files.
@@ -208,7 +208,7 @@ In your VERY FIRST response turn upon receiving a new user prompt in Origin, out
 - **AGM Closed-Loop Topology:** [Origin `<originInstanceId>` (`<originConversationId>`) -> Executor `<executorInstanceId>` -> Canonical Repo Path -> Local Phase 3 Internal 7-Step Self-Verify (`Round 1/3`, ZERO Return-to-Sender).]
 
 #### Pillar 5: Multi-Agent Origin Planning & AGM Closed-Loop Handoff Topology
-- **Origin Discovery & Spec Swarm:** `A = 3` `research` agents (Discovery + `/learn` RCA Audit + Verification Topology) -> `A = 3` `self` agents (Disjoint Specs & Subtasks) -> Lead synthesizes `/goal` Instruction with Return-Address Envelope, dispatches via AGM, verifies with `agm confirm-running`, and yields.
+- **Origin Discovery & Spec Swarm:** `A = 3` `research` agents (Discovery + `/learn` RCA Audit + Verification Topology) -> `A = 3` `self` agents (Disjoint Specs & Subtasks) -> Lead synthesizes `/goal` Instruction with V11 Self-Verification Contract (`returnToSenderEnabled: false`), dispatches via AGM, verifies with `agm confirm-running`, and finishes cleanly (NO Return-to-Sender).
 - **Dispatch & Return Mode:** `[Full /goal | Compact /goal | Compact-Combine | Plan-Loop >=98%]` -> `agm confirm-running` -> Executor implements + pushes + self-verifies locally (`GREEN` | `INTERNAL_SELF_FIX_LOOP` | `ESCALATED_MAX_ROUNDS`).
 
 ### 📋 Confirmed Task Breakdown & Requirement Ingestion
@@ -317,7 +317,7 @@ Using `A = 3` disjoint `self` authoring subagents (`invoke_subagent`), create:
 
 ### 2.2 Mandatory Structure of `04-goal-ai-execution-instructions.md` (ZERO Reduction Allowed!)
 
-Every generated `/goal` instruction (and every `05-delta-round-<N+1>-goal-instructions.md` delta instruction) MUST be 100% self-contained so a brand-new executor chat (even Gemini Hydrogen Low / Flash) can complete Waves `W01`–`WNN` in one shot AND reliably return verification back to Origin:
+Every generated `/goal` instruction MUST be 100% self-contained so a brand-new executor chat (even Gemini Hydrogen Low / Flash) can complete Waves `W01`–`WNN`, run Phase 3 internal 7-step self-verification locally, archive the plan, commit & push, and close cleanly with ZERO Return-to-Sender:
 
 1. **Line 1 Headline + `/goal` Trigger:**
    - `/goal Implement Plan <NN> (<Concise Task Headline>) [V11 Round <loopRound>/<maxRounds>] end-to-end across Waves W01–WNN until ALL verification gates V01–VNN pass with real command output, commit & push via GitMap, and complete internal 7-step self-verification locally with NO Return-to-Sender (`returnToSenderEnabled: false`).`
@@ -336,7 +336,7 @@ Every generated `/goal` instruction (and every `05-delta-round-<N+1>-goal-instru
    - Side-by-side unambiguous DO / DO-NOT checklists covering GitMap search primacy, subagent rules, error sovereignty, positive booleans, relative paths, UNIX LF, secrets hygiene, local verification (`R1`), binary swap (`gitmap swap-binary`), atomic GitMap commits (`cpf`/`cbf`/`cfr`/`cpc`/`cpr`), `"No Push = Not Done"`, AND the V11 Internal Phase 3 Self-Verification Final Gate (`returnToSenderEnabled: false`).
 8. **Wave-by-Wave Execution Map (`W01`..`WNN`, Steps `E001`..`E_N`):**
    - Exact files, line ranges, symbols, edits, hermetic tests, and gate IDs (`V01`..`VNN`) per wave.
-9. **Stop-and-Report / Two-Strike Cap (`R13`) + Mandatory Executor Return-to-Sender Final Gate (§4):**
+9. **Stop-and-Report / Two-Strike Cap (`R13`) + V11 Internal Phase 3 Self-Verification Final Gate (§4–§5):**
    - Re-read shifted lines before editing; stop & report after 2 identical failures (never fake passes or weaken assertions); record real command outputs for `V01`–`VNN` in `verificationLedgerPath`; commit & push cleanly; and transition **DIRECTLY LOCALLY** into Phase 5 Executor Internal 7-Step Self-Verification (`returnToSenderEnabled: false`, **NO Return-to-Sender**) before ending the turn!
 
 ### 2.3 Full vs. Compact `/goal` Instruction Modes (When User Explicitly Asks for `"compact"`)
@@ -344,8 +344,8 @@ Every generated `/goal` instruction (and every `05-delta-round-<N+1>-goal-instru
 | Aspect | Default Full Mode (Recommended for Low-Tier Executors) | Compact Mode (ONLY When User Explicitly Asks for `compact`) |
 | :--- | :--- | :--- |
 | **Canonical Spec & Plan on Disk** | Full unabridged packet in `02-spec/21-app/<nn>-<slug>/` + `.ai-memory/plans/` | **Identical** full unabridged packet in `02-spec/21-app/<nn>-<slug>/` + `.ai-memory/plans/` (ZERO disk reduction!) |
-| **Dispatched Prompt Payload** | Full inline `/goal` prompt containing complete Return-Address Envelope, safety contracts, `/learn` RCA matrix, full 12-Pillar Coding Guidelines, `What to Follow / What NOT to Follow`, full wave breakdown, and internal Phase 3 self-verification gates | Compact `/goal` pointer-first envelope referencing `@[02-spec/21-app/<nn>-<slug>/04-goal-ai-execution-instructions.md]` + `@[.ai-memory/plans/pending/<nn>-<slug>.md]` + **verbatim Origin Return-Address Metadata Block** + concise inline non-negotiable guardrails (12-Pillar checklist, `/learn` RCA traps, `What NOT to Follow`, `V01`–`VNN` gates, and **V11 internal self-verify mandate (`returnToSenderEnabled: false`)**) |
-| **Coding Guidelines & Return-Address Reduction** | **ZERO reduction** | **ZERO reduction** — compact compresses narrative repetition and uses `@[rel-path]` pointers for large tables while keeping every rule, ban, Return-Address field & Return-to-Sender command intact |
+| **Dispatched Prompt Payload** | Full inline `/goal` prompt containing V11 Self-Verification Contract (`returnToSenderEnabled: false`), safety contracts, `/learn` RCA matrix, full 12-Pillar Coding Guidelines, `What to Follow / What NOT to Follow`, full wave breakdown, and internal Phase 3 self-verification gates | Compact `/goal` pointer-first envelope referencing `@[02-spec/21-app/<nn>-<slug>/04-goal-ai-execution-instructions.md]` + `@[.ai-memory/plans/pending/<nn>-<slug>.md]` + **V11 Self-Verification Contract (`returnToSenderEnabled: false`)** + concise inline non-negotiable guardrails (12-Pillar checklist, `/learn` RCA traps, `What NOT to Follow`, `V01`–`VNN` gates, and **V11 internal self-verify mandate**) |
+| **Coding Guidelines & Self-Verify Reduction** | **ZERO reduction** | **ZERO reduction** — compact compresses narrative repetition and uses `@[rel-path]` pointers for large tables while keeping every rule, ban, and `returnToSenderEnabled: false` self-verify gate intact |
 | **Combining with Running/Queued Prompts** | Standard non-cancelling FIFO (`agm loop plan-run` / `agm orchestrate send` / `agm handoff send`) | Use `agm orchestrate compact-combine` or `agm loop plan-run --combine-all --compact-combine` (triple-source compact deduplicated combine) |
 
 ### 2.4 Mandatory 800-Step Dual-Phase Architecture, `PLAN_COMPLETE_GATE` & Multi-Repo Rules
@@ -353,11 +353,11 @@ Every generated `/goal` instruction (and every `05-delta-round-<N+1>-goal-instru
 #### A. 800-Step Dual-Phase Budget (`P001–P400` HERE + `E001–E400` Target Instance + Origin Verify)
 - **Phase 1 — Deep Origin Ultra Planning (`P001..P400`, ceiling `400` steps, 100% HERE in the running Origin/Ultra instance):**
   - Covers Turn-1 Deep Comprehension, `A = 3` read-only `research` subagents, 3-Stage Inbound `/learn` RCA & `strictly-avoid.md` audit, staging **all uploaded screenshots** into `02-spec/21-app/<nn>-<slug>/assets/` (with strictly relative Markdown links), `A = 3` disjoint `self` spec-author subagents, Master Plan (`E001..E_N`), `04-goal-ai-execution-instructions.md` stamped with the V11 Self-Verification Contract (`returnToSenderEnabled: false`), and **Blind-Verifier Gap Analysis (`P350..P400`, target `>= 98%` low-tier readiness)**.
-  - **Effort-Proportional Rule (Phase 1):** Use as many planning steps as genuinely needed (up to `400`) — never rush to dispatch before every `file:line` citation, RCA, Return-Address field, and contract is verified on disk.
+  - **Effort-Proportional Rule (Phase 1):** Use as many planning steps as genuinely needed (up to `400`) — never rush to dispatch before every `file:line` citation, RCA, V11 Self-Verification Contract field, and contract is verified on disk.
 - **Phase 2 — Atomic Target Execution & Return (`E001..E400`, ceiling `400` steps, runs in `executorInstanceId`):**
   - Every step `E001..E_N` is **atomic and self-contained**: exact repo-relative file path, verified line range, symbol name, concrete edit, wave ID (`W01..WNN`), `PARALLEL` vs `SEQUENTIAL`, and 1-command verification check so low-tier models (`Gemini Hydrogen Low / Flash`) cannot drift.
-  - **Effort-Proportional Rule (Phase 2):** If the task completes cleanly in fewer steps (e.g., `45` or `120` steps), finish in that exact count with **ZERO artificial padding or filler steps**, then execute the Mandatory Return-to-Sender Final Gate. Complex multi-repo work may use up to `400` execution steps.
-- **Phase 3 — Origin Skeptical Verification & Bounded Delta Loop (`loopRound <= maxRounds`):**
+  - **Effort-Proportional Rule (Phase 2):** If the task completes cleanly in fewer steps (e.g., `45` or `120` steps), finish in that exact count with **ZERO artificial padding or filler steps**, then transition directly locally to Phase 3 Internal 7-Step Self-Verification (`returnToSenderEnabled: false`). Complex multi-repo work may use up to `400` execution steps.
+- **Phase 3 — Executor Internal 7-Step Skeptical Self-Verification & Self-Fix Loop (`loopRound <= maxRounds`):**
   - Independent read-only audit on current `HEAD` in Origin; either closes `GREEN` (`PASS`), dispatches concise `Delta Plan Round N+1` (`CONTINUE`), or escalates `ESCALATED_MAX_ROUNDS` (`FAIL`) at `maxRounds`.
 
 #### B. Hard `PLAN_COMPLETE_GATE` (Anti-Premature-Dispatch Gate — 8 Mandatory Checks)
@@ -484,7 +484,7 @@ Always pair the Universal 12-Pillar Matrix below with the target repository's na
 | **Memory & `/learn` Discipline** | Read `.ai-memory/strictly-avoid.md`, `.ai-memory/avoid/`, `.ai-memory/what-to-read.md`, `.ai-memory/rca/`, `02-spec/22-app-issues/`, `agm loop history-intel`; append new rules below `<!-- gitmap-local -->` | Overwriting `.ai-memory/strictly-avoid.md`, ignoring past RCAs, creating rogue `.ai-memory/learned/` clutter, or repeating documented mistakes |
 | **Coding Guidelines** | Full 12-Pillar Matrix + Stack Overrides: `*AppError` leaf sovereignty, `Result[T]`, `types.go`, `*Params`, `byteenum`, `<=15L` funcs, `<=300L` files, `is*`/`has*` booleans, zero nested `if`, `timeutil`, SQL repos | Reducing/summarizing coding guidelines, `_ = err`, `os.Exit` in leaves, magic strings, `can`/`should`/`was`/`will` booleans, inline `if err := fn(); err != nil`, raw SQL in handlers |
 | **AGM Dispatch Safety** | Auto-resolve canonical repo root + target health + latest chat; `--dry-run` first; non-cancelling FIFO (`cancel_running_first: false`); verify with `agm confirm-running` | Hardcoding wrong/temp repo paths, guessing target instance IDs, auto-cancelling active running prompts, or skipping `agm confirm-running` |
-| **Compact / Combine Mode** | Only use compact pointer envelope or `agm orchestrate compact-combine` when user asks for `compact`/combine; keep 100% of coding guidelines, RCA rules & Return-Address intact; require pre-cancel backup if `--cancel-previous` is opted in | Stripping coding guidelines, Return-Address, V11 Self-Verification Contract, or verification gates under the excuse of "compact", or cancelling running prompts silently without backup |
+| **Compact / Combine Mode** | Only use compact pointer envelope or `agm orchestrate compact-combine` when user asks for `compact`/combine; keep 100% of coding guidelines, RCA rules & `returnToSenderEnabled: false` intact; require pre-cancel backup if `--cancel-previous` is opted in | Stripping coding guidelines, V11 Self-Verification Contract, or verification gates under the excuse of "compact", or cancelling running prompts silently without backup |
 | **Git, Paths & Tests** | Repo-relative paths only in repo files, UNIX LF, hermetic mocked unit tests (never mutate live OS registry/SSH/shell profiles), `gitmap cpf/cbf/cfr/cpc` atomic push, `gitmap swap-binary` | Drive-letter paths or file-URI schemes inside repo files, CRLF, `git commit`, `git add -A`, colons/`:`/brackets `[...]` in commit args, touching unrelated dirty files, unmocked destructive OS tests |
 
 ---
@@ -541,7 +541,7 @@ python linter-scripts/check-relative-paths.py
 Choose the exact AGM dispatch pattern matching the user's request. Every example below uses verified `agm` CLI flags and `lowerCamelCase` MCP JSON.
 
 #### Example A — Default Standard Full `/goal` Dispatch via `agm loop plan-run` (Canonical Repo + Latest Conversation + Non-Cancelling FIFO)
-Best when you have saved `02-spec/21-app/<nn>-<slug>/04-goal-ai-execution-instructions.md` (with stamped Return-Address Envelope) and want AGM to auto-remember the project profile and reuse the target's latest conversation:
+Best when you have saved `02-spec/21-app/<nn>-<slug>/04-goal-ai-execution-instructions.md` (with stamped V11 Self-Verification Contract, `returnToSenderEnabled: false`) and want AGM to auto-remember the project profile and reuse the target's latest conversation:
 ```bash
 # Preview first (zero DB mutation, zero dispatch):
 agm loop plan-run \
@@ -593,7 +593,7 @@ agm orchestrate send \
   --instance <executorInstanceId> \
   --repo "<canonicalRepoPath>" \
   --conversation latest \
-  --prompt "<full /goal instruction text with Origin Return-Address Envelope>" \
+  --prompt "<full /goal instruction text with V11 Self-Verification Contract (returnToSenderEnabled: false)>" \
   --dispatch-policy fifo \
   --tag plan_<nn>_v11_r1 \
   --dry-run --json
@@ -603,7 +603,7 @@ agm orchestrate send \
   --instance <executorInstanceId> \
   --repo "<canonicalRepoPath>" \
   --conversation latest \
-  --prompt "<full /goal instruction text with Origin Return-Address Envelope>" \
+  --prompt "<full /goal instruction text with V11 Self-Verification Contract (returnToSenderEnabled: false)>" \
   --dispatch-policy fifo \
   --tag plan_<nn>_v11_r1 \
   --json
@@ -613,7 +613,7 @@ agm orchestrate send \
 #### Example C — Compact & Triple-Source Combine Examples (When User Asks for `"compact"` or Combining Queued/Running Prompts!)
 
 **C1. Compact `/goal` Pointer Dispatch (User Asked for `"compact"`):**
-Keep 100% of the unabridged spec, plan, 12-Pillar Coding Guidelines, `/learn` RCA guardrails, Origin Return-Address Envelope, and V11 Internal Self-Verify Final Gate on disk in `02-spec/21-app/<nn>-<slug>/04-goal-ai-execution-instructions.md`, and dispatch a compact `/goal` envelope that STILL includes the Origin Return-Address fields and Return-to-Sender mandate inline:
+Keep 100% of the unabridged spec, plan, 12-Pillar Coding Guidelines, `/learn` RCA guardrails, and V11 Self-Verification Contract (`returnToSenderEnabled: false`) on disk in `02-spec/21-app/<nn>-<slug>/04-goal-ai-execution-instructions.md`, and dispatch a compact `/goal` envelope keeping `returnToSenderEnabled=false` inline (NO Return-to-Sender):
 ```bash
 agm orchestrate send \
   --instance <executorInstanceId> \
@@ -670,7 +670,7 @@ agm orchestrate merge-rerun \
 agm orchestrate compact-combine \
   --instance <executorInstanceId> \
   --project "<canonicalRepoPath>" \
-  --prompt "<compact /goal with Origin Return-Address>" \
+  --prompt "<compact /goal with V11 returnToSenderEnabled=false>" \
   --cancel-previous \
   --dispatch-policy merge-cancel-rerun \
   --dry-run --json
@@ -704,32 +704,22 @@ agm loop plan-loop start \
   --json
 
 # 2. Record audit round & auto-dispatch non-cancelling FIFO once >=98%
-agm loop plan-loop audit <PL-XXXX> --round 1 --score 99 --fixes "Grounded all citations, /learn RCA guards, Return-Address Envelope, and V01-VNN gates" --auto-dispatch --json
+agm loop plan-loop audit <PL-XXXX> --round 1 --score 99 --fixes "Grounded all citations, /learn RCA guards, V11 Self-Verification Contract (returnToSenderEnabled=false), and V01-VNN gates" --auto-dispatch --json
 
 # 3. Or dispatch explicitly after review:
 agm loop plan-loop dispatch <PL-XXXX> --executor <executorInstanceId> --dry-run --json
 ```
 
-#### Example E — Orchestrated Roundtrip / Silent-Daemon PEV Companion Modes
+#### Example E — Silent-Daemon PEV Companion Mode (One-Way Dispatch, NO Return-to-Sender)
 ```bash
-# Option E1: Standalone Main -> Execute -> Origin Verifier roundtrip (bounded maxRounds)
-agm handoff roundtrip \
-  --from <originInstanceId> \
-  --to <executorInstanceId> \
-  --return-to <originInstanceId> \
-  --repo "<canonicalRepoPath>" \
-  --instruction-file 02-spec/21-app/<nn>-<slug>/04-goal-ai-execution-instructions.md \
-  --max-rounds 3 \
-  --format md --json
-
-# Option E2: PEV pipeline with zero-token daemon wait-owner (saves Origin Ultra credits while executor runs!)
+# V11 does NOT use `agm handoff roundtrip` (no Return-to-Sender back to Origin).
+# Run one-way dispatch or self-contained executor-side PEV with zero cross-instance bounce-back:
 agm pev run \
-  --planner <originInstanceId> \
   --executor <executorInstanceId> \
   --repo "<canonicalRepoPath>" \
   --instruction-file 02-spec/21-app/<nn>-<slug>/04-goal-ai-execution-instructions.md \
   --plan-enabled --execute-enabled --verify-enabled \
-  --wait-owner daemon --wait-mode silent --notify-planner-on-complete --json
+  --wait-owner executor --wait-mode silent --json
 ```
 
 ### 3.4 Step 4 — Mandatory Post-Dispatch Live Confirmation Gate (`agm confirm-running`)
@@ -797,7 +787,7 @@ agm qe inspect <promptId> --json
      2. Open **every** changed/affected UI route, modal, dropdown, and state using **Playwright**, capturing screenshots at desktop (`1440x900`) AND narrow/mobile (`390x844`), across dark and light modes where supported. Assert zero console errors, zero failed network requests, zero horizontal overflow (`scrollWidth <= clientWidth`), and zero clipped/overlapping interactive rects.
      3. **Visually inspect EVERY captured `.png` screenshot directly via `read_file`** (TOTAL BAN on claiming UI passes without viewing the actual rendered images!).
      4. Write an explicit **`### UI/UX Visual Verification Notes (Playwright)`** section in the audit report documenting: routes/viewports opened, screenshot paths inspected, observed layout/alignment/contrast/spacing/hover/truncation issues, and concrete UI/UX improvements needed (checked against `02-spec/07-design-system/` `00-`, `47-`, `53-`, `69-`, `80-`..`83-`, `D-THEME-31`).
-     5. If ANY visual defect or actionable UI/UX improvement is observed, record it as `UI-GAP-xx`, **DO NOT emit `GREEN`**, plan the fix in the next Delta Round, and send it back to the same executor instance!
+     5. If ANY visual defect or actionable UI/UX improvement is observed, record it as `UI-GAP-xx`, **DO NOT emit `GREEN`**, fix it directly inside the SAME executor instance during internal self-fix Round `N+1` (up to `maxRounds = 3`), and re-verify!
 4. **Step 4 — Mandatory Coding-Guideline Verification & Scorecard Audit *(Exact `file:line` Inspection)*:**
    - Run `gitmap lines --max 300 -r <touched-files>` (plus `.tsx <= 100L` check) and targeted guideline linters (`05-guideline-autofixer.py --check-only`, `check-design-system.py` for UI, `check-relative-paths.py`, `check-forbidden-strings.py`), **AND** directly inspect touched code files for every rule below:
      - **File Line Caps:** `<= 300L` hard max (`<= 100L` for React `.tsx` components) — report exact line count for every violator.
@@ -886,7 +876,7 @@ agm qe inspect <promptId> --json
 
 ## Phase 6: Origin Handoff Report & Immediate Yield (After Round 1 or Delta Dispatch)
 
-Once the spec packet, master plan (or delta plan), subtasks, `/goal` instruction with Origin Return-Address Envelope, validations, AGM dispatch, and `agm confirm-running` check are complete, **STOP IMMEDIATELY IN ORIGIN** (do NOT poll in a loop and do NOT start coding in Origin) and output:
+Once the spec packet, master plan, subtasks, `/goal` instruction with V11 Self-Verification Contract (`returnToSenderEnabled: false`), validations, AGM dispatch, and `agm confirm-running` check are complete, **STOP IMMEDIATELY IN ORIGIN** (do NOT poll in a loop and do NOT start coding in Origin — NO Return-to-Sender expected) and output:
 
 ```markdown
 ### ✅ Origin V11 Plan-Dispatch & Self-Verify Handoff Summary
@@ -896,7 +886,7 @@ Once the spec packet, master plan (or delta plan), subtasks, `/goal` instruction
 | **Origin Planner Instance (Optional Phase 1)** | `<originInstanceId>` (`<originSeqNum>`, chat `<originConversationId>`) — Planning & Dispatch ONLY (NO Verification Return) |
 | **Target Executor Instance** | `<executorInstanceId>` |
 | **Loop Round / Cap** | `Round <loopRound> / <maxRounds>` |
-| **Dispatch Mode** | `<Full /goal FIFO | Compact /goal | Compact-Combine | Plan-Loop | Delta Round N+1>` |
+| **Dispatch Mode** | `<Full /goal FIFO | Compact /goal | Compact-Combine | Plan-Loop>` |
 | **Prompt / Run / Handoff ID** | `<promptId / runId / handoffId>` |
 | **`agm confirm-running` State** | `<RunningConfirmed | QueuedPending | Completed | Blocker>` (`exit <code>`) |
 | **Self-Verification Contract** | `returnToSenderEnabled: false`, `selfVerifyMode: true`, `maxRounds: 3` — Executor self-verifies locally & closes |
@@ -939,10 +929,10 @@ Once the spec packet, master plan (or delta plan), subtasks, `/goal` instruction
 
 ---
 
-## 5. Final Non-Negotiable Self-Audit (Origin Dispatch, Executor Return & Origin Verdict Gates)
+## 5. Final Non-Negotiable Self-Audit (Origin Dispatch & Executor Internal Self-Verify Gates)
 
 - [ ] **Top-Instruction Priority Honored:** Every directive, target instance, `maxRounds` override, compact flag, and constraint above this prompt was obeyed verbatim.
-- [ ] **800-Step Dual-Phase & 8-Check `PLAN_COMPLETE_GATE` Passed:** Phase 1 (`P001–P400`, effort-proportional) completed 100% locally in Origin; Phase 2 (`E001–E400`, effort-proportional, zero filler) is atomic for low-tier models; all 8 `PLAN_COMPLETE_GATE` checks (mapping, 4-part RCAs, staged `assets/`, linters, Gap Analysis `P350–P400`, stamped Origin Return-Address Envelope, `--dry-run`, user-approval hold if requested) passed BEFORE any live dispatch.
+- [ ] **800-Step Dual-Phase & 8-Check `PLAN_COMPLETE_GATE` Passed:** Phase 1 (`P001–P400`, effort-proportional) completed 100% locally in Origin; Phase 2 (`E001–E400`, effort-proportional, zero filler) is atomic for low-tier models; all 8 `PLAN_COMPLETE_GATE` checks (mapping, 4-part RCAs, staged `assets/`, linters, Gap Analysis `P350–P400`, stamped V11 Self-Verification Contract `returnToSenderEnabled: false`, `--dry-run`, user-approval hold if requested) passed BEFORE any live dispatch.
 - [ ] **V11 Self-Verification Contract Stamped (`returnToSenderEnabled: false`, `RCA 902`):** `returnToSenderEnabled: false`, `selfVerifyMode: true`, `maxRounds: 3`, `planPath`, `specDir`, `verificationLedgerPath`, `instructionFile`, and `executorInstanceId` are stamped verbatim in the `/goal` instruction (canonical `--repo` passed on live Origin->Executor dispatch, NEVER bare `.`; NO Return-to-Sender).
 - [ ] **Zero App Code Executed in Origin:** Origin authored specs, plans, delta plans, subtasks, and `/goal` instructions (and later ran read-only Phase 3 verification) ONLY — zero edits to application source code, zero unrelated dirty files touched.
 - [ ] **3-Stage `/learn` Loop Executed:** Read `.ai-memory/strictly-avoid.md`, `.ai-memory/avoid/`, past RCAs (`.ai-memory/rca/`, `02-spec/22-app-issues/`), and `agm loop history-intel`; embedded concrete never-repeat guardrails and outbound `/learn` persistence rules into every dispatched instruction.
@@ -1033,7 +1023,7 @@ Always spell the acronym **`RCA`** (Root Cause Analysis) accurately across all p
 
 ## 9. Mandatory 4 Completion Tables, Masked Verification Script & Independent AI Audit Prompt (Restored from V6 §§9, 17, 18)
 
-Before concluding execution (or Phase 3 Origin `GREEN` verdict), render ALL four tables vertically (one bullet/row per weighted `Task-01..Task-NN`; TOTAL BAN on horizontal run-on task concatenation):
+Before concluding execution (Phase 3 Executor internal `GREEN` verdict, NO Return-to-Sender), render ALL four tables vertically (one bullet/row per weighted `Task-01..Task-NN`; TOTAL BAN on horizontal run-on task concatenation):
 
 ### Table 1: Task Execution & Verification Matrix
 | Task ID | Weight / Step Budget | Assigned Agent / Role | Verification Evidence & Exit Code | Heatmap Action ID | Status |

@@ -43,7 +43,7 @@ This directory hosts the canonical, production-grade prompts library (V4 archite
    - 100% GitMap commit primacy via atomic `gitmap cpf` / `gitmap cpb` (eliminating manual `git add` and `git commit`), upstream `.gitignore` hygiene gate (R8) with automatic untracking of ignored files (`git rm --cached`), SQLite task tracking, self-contained worker briefs with language-specific rules, secrets gate, and <= 3,200-word footprint.
    - Historical versions (V2, V3, V4, V5, and `excute-parent-old.md`) are preserved in [`06-archive/execute/`](06-archive/execute/) and [`06-archive/19-old-execute-prompts/`](06-archive/19-old-execute-prompts/). All previous versions of execution skills have been completely purged from `.agents/skills/` and `.cursor/skills/`, leaving [`execute-parent-task-with-n-steps-v6`](directory;.agents/skills/execute-parent-task-with-n-steps-v6) as the sole canonical execution engine.
 
-10. **Strict Relative Git Paths Mandate (TOTAL BAN on Absolute Paths & `file:///` URIs):**
+11. **Strict Relative Git Paths Mandate (TOTAL BAN on Absolute Paths & `file:///` URIs):**
    - Only add the relative paths, never add the absolute path during your work, and ensure this is respected on the release page and in release notes as well. All references, links, changelogs, manifests, and documentation must strictly use relative paths from repository root.
 
 ---
