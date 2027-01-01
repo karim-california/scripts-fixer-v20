@@ -197,10 +197,10 @@ In your VERY FIRST response turn upon receiving a new user prompt in Origin, out
 #### Pillar 2: Explicit Scope Boundaries (Origin Plan/Verify Scope vs. Delegated Execution Scope vs. Excluded)
 - **Origin Planner Scope (Optional Phase 1) (This Instance `<originInstanceId>`):** [Discovery, /learn RCA & strictly-avoid audit, Spec/Plan/Subtask authoring, Full or Compact /goal AI Instruction with stamped V11 Self-Verification Contract (`returnToSenderEnabled: false`), AGM FIFO dispatch, `agm confirm-running` verification -> DONE (Executor runs Phase 3 internally, `maxRounds = 3`).]
 - **Delegated Executor Scope (Target Instance `<executorInstanceId>`):** [Exact files, modules, tests, builds, commits, pushes, and internal Phase 3 7-step self-verification (NO Return-to-Sender).]
-- **Excluded / Untouched:** [Pre-existing dirty files, frozen V6/V7/V8/V9 prompts, unrelated modules, unrequested releases.]
+- **Excluded / Untouched:** [Pre-existing dirty files, frozen V6/V7/V8/V9/V10 prompts, unrelated modules, unrequested releases.]
 
 #### Pillar 3: Non-Negotiable Constraints & Negative Guardrails Ingestion
-- [Origin NO-CODE-EXECUTION boundary (when planning remotely), Top-Instruction Priority Mandate, 3-Stage `/learn` loop (`.ai-memory/strictly-avoid.md`, `.ai-memory/avoid/`, past RCAs), full unabridged 12-Pillar V6 Coding Guidelines + Stack Overrides, GitMap Search Primacy (no `rg`/`grep`/`Select-String`/`Get-ChildItem`/`python -c`), Worker Git Ban, Strict Relative Git Paths, Canonical `originRepoPath` on live dispatch (`RCA 902`), Lowercase Hygiene, Zero Secrets, Non-Cancelling AGM FIFO Dispatch, Mandatory Executor Return-to-Sender, `agm confirm-running` Gate, Hard `maxRounds` Cap.]
+- [Origin NO-CODE-EXECUTION boundary (when planning remotely), Top-Instruction Priority Mandate, 3-Stage `/learn` loop (`.ai-memory/strictly-avoid.md`, `.ai-memory/avoid/`, past RCAs), full unabridged 12-Pillar V6 Coding Guidelines + Stack Overrides, GitMap Search Primacy (no `rg`/`grep`/`Select-String`/`Get-ChildItem`/`python -c`), Worker Git Ban, Strict Relative Git Paths, Canonical `originRepoPath` on live dispatch (`RCA 902`), Lowercase Hygiene, Zero Secrets, Non-Cancelling AGM FIFO Dispatch, Executor Internal Self-Verify (NO Return-to-Sender), `agm confirm-running` Gate, Hard `maxRounds` Cap.]
 
 #### Pillar 4: Blast Radius, Past RCA Traps & Closed-Loop Topology
 - **Impacted Subsystems & Files:** [Modules, call sites, DB tables, MCP/CLI/UI surfaces.]
@@ -874,7 +874,7 @@ agm qe inspect <promptId> --json
 
 ---
 
-## Phase 6: Origin Handoff Report & Immediate Yield (After Round 1 or Delta Dispatch)
+## Phase 6: Origin Handoff Report & Immediate Stop (NO Return-to-Sender)
 
 Once the spec packet, master plan, subtasks, `/goal` instruction with V11 Self-Verification Contract (`returnToSenderEnabled: false`), validations, AGM dispatch, and `agm confirm-running` check are complete, **STOP IMMEDIATELY IN ORIGIN** (do NOT poll in a loop and do NOT start coding in Origin — NO Return-to-Sender expected) and output:
 
@@ -934,7 +934,7 @@ Once the spec packet, master plan, subtasks, `/goal` instruction with V11 Self-V
 - [ ] **Top-Instruction Priority Honored:** Every directive, target instance, `maxRounds` override, compact flag, and constraint above this prompt was obeyed verbatim.
 - [ ] **800-Step Dual-Phase & 8-Check `PLAN_COMPLETE_GATE` Passed:** Phase 1 (`P001–P400`, effort-proportional) completed 100% locally in Origin; Phase 2 (`E001–E400`, effort-proportional, zero filler) is atomic for low-tier models; all 8 `PLAN_COMPLETE_GATE` checks (mapping, 4-part RCAs, staged `assets/`, linters, Gap Analysis `P350–P400`, stamped V11 Self-Verification Contract `returnToSenderEnabled: false`, `--dry-run`, user-approval hold if requested) passed BEFORE any live dispatch.
 - [ ] **V11 Self-Verification Contract Stamped (`returnToSenderEnabled: false`, `RCA 902`):** `returnToSenderEnabled: false`, `selfVerifyMode: true`, `maxRounds: 3`, `planPath`, `specDir`, `verificationLedgerPath`, `instructionFile`, and `executorInstanceId` are stamped verbatim in the `/goal` instruction (canonical `--repo` passed on live Origin->Executor dispatch, NEVER bare `.`; NO Return-to-Sender).
-- [ ] **Zero App Code Executed in Origin:** Origin authored specs, plans, delta plans, subtasks, and `/goal` instructions (and later ran read-only Phase 3 verification) ONLY — zero edits to application source code, zero unrelated dirty files touched.
+- [ ] **Zero App Code Executed in Origin:** Origin authored specs, plans, subtasks, and `/goal` instructions ONLY (Phase 3 verification executes internally inside the Executor with NO Return-to-Sender) — zero edits to application source code, zero unrelated dirty files touched.
 - [ ] **3-Stage `/learn` Loop Executed:** Read `.ai-memory/strictly-avoid.md`, `.ai-memory/avoid/`, past RCAs (`.ai-memory/rca/`, `02-spec/22-app-issues/`), and `agm loop history-intel`; embedded concrete never-repeat guardrails and outbound `/learn` persistence rules into every dispatched instruction.
 - [ ] **Zero Coding Guideline Reduction (Stack-Adaptive):** All 12 Pillars of V6 Coding Guidelines + target-repo Stack Overrides (`Antigravity-Manager` Rust/TS `agm test`/`agm bump`/`agm deploy`, `gitmap` Go, `bug-reporting-api` PHP), `R1`–`R16`, and explicit `What to Follow / What NOT to Follow` checklists are intact in every dispatched instruction.
 - [ ] **Mandatory Subagents Used (`A = 3`):** Discovery (`research`) and disjoint Spec/Plan authoring (`self`) used real `invoke_subagent` calls with zero file overlap and zero worker git commands.
