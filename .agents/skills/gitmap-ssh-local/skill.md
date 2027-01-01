@@ -28,3 +28,8 @@ Once bound, GitMap automatically injects `GIT_SSH_COMMAND="ssh -F /dev/null -o I
 ## Safety & Security Guidelines
 1. Keys are strictly kept outside the repository working tree in `~/.ssh/gitmap-local/` to eliminate accidental credential leakage in Git commits.
 2. File permissions are enforced at `0700` for directories and `0600` for private keys.
+
+## Repo-Scoped HTTPS-to-SSH Conversion & Isolation (`RCA-84`, `RCA-91`)
+1. **Repo-Scoped-Only `CanConvertToSSH`:** `CanConvertToSSH` (`cli/cloner/safe_pull_ssh.go`) checks `gitutil.HasRepoLocalAccessToken` (embedded URL credentials `https://user:token@...` and repo-local `.git/config` `http.*.extraheader`), custom SSH host aliases, and repo-local `core.sshCommand` ONLY. Ambient OS credentials in Windows Credential Manager never block HTTPS-to-SSH conversion for plain HTTPS remotes, and `QueryGitCredentialFill` is strictly guarded with `-c credential.interactive=never`, `BuildSafeGitEnv()`, and a `5s` timeout.
+2. **`RCA-84` `Host gitlab.com` Isolation:** Global SSH config automation (`ssh deploy-keys`) may add `IdentitiesOnly yes` to `Host github.com`, but MUST NEVER add or modify a global `Host gitlab.com` stanza or overwrite repo-local `core.sshCommand` / `folder_ssh_bindings`.
+3. **`RCA-01.10` Byte-Exact `insteadOf` Hygiene:** Verified `url."git@github.com:".insteadOf` rules MUST use exact zero-whitespace prefixes (`https://github.com/`) and strip any corrupted whitespace-padded entries while preserving PAT-embedded remotes (`RCA-88`).
