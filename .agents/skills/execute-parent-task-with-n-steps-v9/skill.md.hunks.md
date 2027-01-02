@@ -4,22 +4,16 @@ Preserve target-specific lines and incorporate upstream GitMap rules.
 
 ## Upstream Lines Absent Locally
 ```diff
-+   800-step dual-phase Ultra Plan-First, /learn-driven, and AGM Cross-Instance
-+   Dispatch engine (V9 v9.1.0). Completes Phase 1 planning (P001-P400) 100% in
-+   the running Ultra instance with PLAN_COMPLETE_GATE and Gap Analysis before
-+   dispatching Phase 2 atomic execution (E001-E400, effort-proportional) to the
-+   target instance via AGM.
-+ # Execute Parent Task V9 (`v9.1.0`) — 800-Step Dual-Phase Ultra Plan-First, `/learn` RCA & AGM `/goal` Dispatch
-+ 1. **800-Step Dual-Phase Contract (`P001–P400` HERE + `E001–E400` Target Instance):**
-+    - **Phase 1 (`P001..P400`, ceiling `400` steps — 100% HERE in Ultra):** Run discovery (`A = 3` `research`), 3-stage `/learn` RCA & `strictly-avoid.md` audit, stage all uploaded screenshots into `02-spec/21-app/<nn>-<slug>/assets/`, author canonical spec (`02-spec/21-app/<nn>-<slug>/`), atomic step plan (`.ai-memory/plans/pending/<nn>-<slug>.md`), subtasks & ledger (`.ai-memory/plans/subtasks/<nn>-<slug>/`), unabridged `/goal` instruction (`04-goal-ai-execution-instructions.md`), and **Blind-Verifier Gap Analysis (`P350..P400`, `>=98%` low-tier readiness)**. Do **NOT** edit application source files (`cli/`, `src/`, `app/`, `tests/`, `scripts/`), run implementation builds, or touch unrelated dirty files in Ultra.
-+    - **Phase 2 (`E001..E400`, ceiling `400` steps — Target Executor Instance):** Every step is atomic (exact file, line range, symbol, edit, 1-command check). **Effort-proportional:** if execution finishes cleanly in fewer steps, zero artificial padding/filler.
-+    - **`PLAN_COMPLETE_GATE` (Anti-Premature-Dispatch):** Live dispatch is FORBIDDEN until all 7 checks pass (`REQ-01..NN` mapped, 4-part RCAs grounded on HEAD, images staged in `assets/`, linters exit `0`, Gap Analysis reports `0` critical gaps, `--dry-run` passes, and if the user asked to review/discuss or ambiguities remain, **HOLD live dispatch after `--dry-run`**).
-+    - **Auditable Stop-and-Replan:** Default stays non-cancelling FIFO (`cancel_running_first: false`). If the user explicitly asks to stop a mistaken prior dispatch first, inspect `agm orchestrate running` + `agm qe status`, stop with explicit audit reason, finish Phase 1 locally here, then re-dispatch.
-+    - **SSOT-First & Multi-Repo Ordering:** Edit V9 in `gitmap` (Root SSOT) FIRST and sync to fleet repos. Order multi-repo waves by dependency (`API -> Client -> Spec/Docs`) with separate atomic commits per repo.
-+ 3. **Zero Coding Guideline Reduction (Stack-Adaptive 12-Pillar V6 Matrix):**
-+    - Embed ALL 12 V6 Coding Guideline pillars + explicit `What to Follow` vs `What NOT to Follow` checklists + **target-repo Stack Overrides** into the `/goal` instruction:
-+      - *Universal:* leaf error sovereignty (zero `_ = err`, zero `os.Exit` in leaves, typed `ExitCodeType`), `Result[T]` + `types.go`, `*Params` structs (`>2–3` args), zero magic strings + PascalCase `Type` enums, `<=15L` functions (`<=8L` ideal), `<=300L` files (`.tsx <=100L`), blank lines before `if`/after `}`/before `return`, `is*`/`has*` positive booleans only + zero nested `if`s, centralized `timeutil`, zero inline `if err := fn(); err != nil`, multiline args (`>2`), SQL Repository Pattern + enum dispatch, UNIX LF, strict repo-relative paths, GitMap search primacy, local build/test (`R1`), hermetic unit tests, atomic `gitmap cpf/cbf/cfr/cpc` push (`No Push = Not Done`).
-+      - *`Antigravity-Manager` (Rust/TS Tauri):* Rust `AppError` / `record_ignored` + `// Justification:`, TS `useErrorStore`, **mandatory `agm test enqueue --stdin && agm test`** (ban raw `cargo test`/`npm run build`/`--force`), separate test files.
-+      - *`gitmap` (Go):* `*appfault.AppError`, `Result[T]`, `byteenum`, `go test`, `gitmap swap-binary`.
-+      - *`bug-reporting-api` (PHP/Laravel):* `ServiceResult` + `AppError` + `ErrorCodeType` + `HttpStatusType` + PHPUnit.
++   Dispatch engine (V9 v9.2.0). Completes Phase 1 planning (P001-P400) 100% in
++ # Execute Parent Task V9 (`v9.2.0`) — 800-Step Dual-Phase Ultra Plan-First, `/learn` RCA & AGM `/goal` Dispatch
++ ### Low-Tier Blueprint Rule (Mandatory for Hydrogen Low / Flash Models)
++ A primary goal of planning is making every step executable by a low-tier model **with zero guessing**. Every spec section and step-map row MUST name:
++ 1. Exact repo-relative path + verified `file:line` range on current `HEAD` (never guessed).
++ 2. Exact symbol, function, route, table, flag, or selector.
++ 3. Verbatim `BEFORE` anchor (3–10 lines) + complete `AFTER` replacement (no vague `"update X"` / `"improve Y"` / `"TBD"`).
++ 4. Edge cases, error wrapper, file/function cap (`<=300L`, `.tsx<=100L`, `<=15L` func, zero nested `if`s, `is*`/`has*` booleans), and single disjoint owner.
++ 5. One exact verification command with expected exit `0` / assertion.
++ **Anti-Thin-Plan Gate:** Spec and wave files for multi-file tasks must NEVER be thin `16L–60L` summaries. Target modular `120–195L` files with complete `BEFORE`/`AFTER` blueprints and zero placeholders (`[N]`, `TBD`, `"same as above"`).
++ ## MUST FOLLOW NON-NEGOTIABLE
++ Listen, past runs of these turns have been sloppy and stupid as fuck: wrong step counts, partial task lists dumped into chat instead of files, plans and session summaries half-filled with "[N]" placeholders, folders skimmed, open ambiguities ignored, CI/CD issues and `plans/subtasks/` forgotten, user commands dropped, coding guidelines bypassed, detailed specs chopped and summarized into useless junk, uppercase readme.md files left uncorrected, `.ai-memory/learned/` created by accident, `strictly-avoid.md` overwritten, and explicit user instructions softened after being told not to. WTF. How on earth are you reverting to this carelessness, are you stupid?? Stop doing that, you stupid fuck. Read the whole codebase, read every folder in `02-spec/` and `.ai-memory/`, confirm root `readme.md` is strictly lowercase, find the root cause in one sentence, capture commands, issues, and pending tasks without omitting a single item, write the spec files and memory files in the right paths, update every index in the same turn, sync `readme.md` with `what-to-read.md`, preserve detailed specs verbatim with zero truncation, group commits with clear messages, and push everything to git before ending. Going deep IS the job. If you are not going deep, you are not doing the job. Violating this is auto-reject on the same tier as RULE 0. Avoid stupidity and being careless, you stupid fuck. Where is your attention, are you stupid? Tell me. Your stupidity is going on top of my head. Where did you learn this stupidity? If I could find you, I could slap you.
 ```

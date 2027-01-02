@@ -21,7 +21,7 @@ WAVES = ceil(subtasks / (A x H))
 ```
 
 > [!IMPORTANT]
-> **Prompt Version:** 6.0.0
+> **Prompt Version:** 6.1.0 (Adds Mandatory 7-Part Low-Tier Model Blueprint Standard & Anti-Thin-Plan Gate in §6)
 > **Runtime:** Google Antigravity 2.0 (IDE and CLI)
 > **Canonical Prompt Specification:** [`01-prompts/14-execute/02-execute-parent-task-with-n-steps-v6.md`](file;01-prompts/14-execute/02-execute-parent-task-with-n-steps-v6.md)
 > **Toolchain Discovery & Primacy:** [/learn](slashCommand;learn) from [gitmap](file;.agents/skills/gitmap)
@@ -470,6 +470,29 @@ You must use `invoke_subagent` to delegate both planning discovery and spec auth
    - **Data Contracts & Error Wrapping:** Concrete type definitions and structured errors (`*appfault.AppError`).
    - **Caller Blast Radius:** Callers and dependent packages mapped via GitMap search.
    - **Disjoint Subtask Allocation:** Clear file-ownership boundaries assigned to subtask codes (`Task-01`, `Task-02`) so parallel workers never collide.
+
+### Low-Tier Model Blueprint Standard & Anti-Thin-Plan Gate (MANDATORY PRIMARY GOAL)
+
+Making every plan, spec, and wave file detailed enough for **low-tier models** (`Gemini Hydrogen Low`, `Flash`, `Llama`) to execute blindly without guessing is a **PRIMARY GOAL** of planning — NOT optional polish.
+
+Every single planned edit across `02-spec/21-app/<nn>-<slug>/` and `.ai-memory/plans/subtasks/<nn>-<slug>/` MUST include ALL 7 fields:
+
+1. **Exact Repo-Relative Path & Verified `file:line` Range:** Verified against current `HEAD` via `gitmap cat` or `gitmap aum search` (zero guessed paths, zero stale line numbers, zero absolute drive paths).
+2. **Exact Symbol / Selector / Route / Table Name:** The concrete function, struct, method, CLI flag, MCP tool, SQLite table/column, React component, or CSS selector being modified.
+3. **Verbatim `BEFORE` Anchor (3–10 lines):** Exact current lines copied from `HEAD` so the low-tier model can locate the edit target immediately without searching blindly.
+4. **Verbatim `AFTER` Replacement (Exact Target Code / Text):** Complete drop-in code or Markdown snippet — NEVER write vague verbs like "update logic", "improve handling", "refactor nicely", or "add tests".
+5. **Invariants, Edge Cases & Error Contract:** State what MUST NOT change, boundary checks (`nil`, empty, overflow, dirty-file preservation), and exact error wrapper (`*appfault.AppError`, `AppError`, `useErrorStore`, `record_ignored` + `// Justification:`).
+6. **File-Size / Function-Size & Disjoint Owner Guard:** Confirm `<= 300L` files (`.tsx <= 100L`), `<= 15L` functions (`<= 8L` preferred), zero nested `if`s, positive `is*`/`has*` booleans, and single `Owned Files` owner per wave.
+7. **One-Command Verification Proof & Expected Output:** Exact command to verify the edit (plus expected exit code `0` and concrete stdout/regex/DOM assertion).
+
+#### Anti-Thin-Plan Gate (AUTO-REJECT Before Execution or Dispatch)
+- A spec or wave execution guide (`01-`..`05-`, `02-waves-execution-guide.md`) that is **under 120 lines** when planning multi-file changes, OR contains **thin `16L–60L` summaries** instead of `BEFORE`/`AFTER` blueprints, is an **AUTO-REJECT DEFECT** — expand it before coding or dispatching.
+- Any row or step using placeholders (`[N]`, `<TBD>`, `TODO`, `"similar to above"`, `"fix as needed"`, `"update accordingly"`) is an **AUTO-REJECT DEFECT**.
+- Never compress or delete existing specification details to save tokens. Keep each spec file modular (`120–195L` max per file) by splitting into numbered files rather than summarizing away details.
+- For UI tasks, include exact viewport sizes (`1440x900`, `390x844`), light/dark tokens, exact CSS transitions/radii, and Playwright assertions.
+- For bug fixes, include the grounded **4+1 `RCA`** (**What**, **Why**, **How**, **Solution**, **+ What to learn**) citing real `HEAD` lines before writing the fix blueprint.
+- When dispatching cross-instance (`V9`, `V10`, `V11`), the **disk** spec/wave files MUST pass this Anti-Thin-Plan Gate completely before `--dry-run` or live send; compact mode compresses only the prompt envelope via `@[rel-path]` pointers, NEVER the files on disk.
+
 4. **Populate Subtasks in SQLite Task DB:** Once subtasks are decomposed, inspect schema constraints (`gitmap agent task status`) and populate them into the SQLite database for atomic worker claiming:
    `gitmap agent subtask add --json '[{"code": "Task-01", "title": "<title>", "owned_files": ["<paths>"], "agent_role": "Worker 01"}]'`
 5. **Readiness Gate:** Complete Phase 1 planning, Brain roadmap generation, and spec authoring within `PHASE_1_BUDGET` steps, then proceed **UNCONDITIONALLY** into Phase 2. ZERO intermediate git commits during Phase 1!

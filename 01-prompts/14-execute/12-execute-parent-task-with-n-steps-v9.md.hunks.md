@@ -4,51 +4,25 @@ Preserve target-specific lines and incorporate upstream GitMap rules.
 
 ## Upstream Lines Absent Locally
 ```diff
-+ MODE            = ULTRA_PLAN_AND_DISPATCH  (Plan 100% in current Ultra/Orchestrator instance; NEVER edit implementation code in Ultra)
-+ TOTAL_CEILING   = 800                      (Dual-phase ceiling: 400 Planning steps HERE + 400 Execution steps in target instance)
-+ PHASE_1_PLAN    = 400                      (Steps P001..P400 — 100% HERE in Ultra before ANY dispatch; zero premature sends!)
-+ PHASE_2_EXEC    = 400                      (Steps E001..E400 — Atomic steps in target instance; effort-proportional, zero filler)
-+ PLAN_GATE       = PLAN_COMPLETE_GATE       (Hard ban on live dispatch until Phase 1 artifacts, linters, Gap Analysis & --dry-run pass)
-+ VERIFY_GATE     = agm confirm-running      (Mandatory 4-source live pickup verification after every live AGM dispatch)
-+ > **Prompt Version:** 9.1.0 (800-Step Dual-Phase Ultra Planner: P001–P400 HERE + E001–E400 Target Executor + `PLAN_COMPLETE_GATE` + Stack-Adaptive Guidelines + `/learn` RCA Engine + AGM Cross-Instance `/goal` Dispatcher)
-+ ## 2.5 Mandatory 800-Step Dual-Phase Architecture, `PLAN_COMPLETE_GATE` & Multi-Repo Rules (`v9.1.0`)
-+ ### A. 800-Step Dual-Phase Budget (`P001–P400` HERE + `E001–E400` Target Instance)
-+ - **Phase 1 — Deep Ultra Planning (`P001..P400`, ceiling `400` steps, 100% HERE in the running Ultra instance):**
-+   - Covers Turn-1 Deep Comprehension, `A = 3` read-only `research` subagents, 3-Stage Inbound `/learn` RCA & `strictly-avoid.md` audit, staging **all uploaded screenshots** into `02-spec/21-app/<nn>-<slug>/assets/` (with strictly relative Markdown links), `A = 3` disjoint `self` spec-author subagents, Master Plan (`E001..E_N`), `04-goal-ai-execution-instructions.md`, and **Blind-Verifier Gap Analysis (`P350..P400`, target `>= 98%` low-tier readiness)**.
-+   - **Effort-Proportional Rule (Phase 1):** Use as many planning steps as genuinely needed (up to `400`) — never rush to dispatch before every file:line citation, RCA, and contract is verified on disk.
-+ - **Phase 2 — Atomic Target Execution (`E001..E400`, ceiling `400` steps, runs in target instance e.g. `#4`):**
-+   - Every step `E001..E_N` is **atomic and self-contained**: exact repo-relative file path, verified line range, symbol name, concrete edit, wave ID (`W01..WNN`), `PARALLEL` vs `SEQUENTIAL`, and 1-command verification check so low-tier models (`Gemini Hydrogen Low / Flash`) cannot drift.
-+   - **Effort-Proportional Rule (Phase 2):** If the task completes cleanly in fewer steps (e.g., `45` or `120` steps), finish in that exact count with **ZERO artificial padding or filler steps**. Complex multi-repo work may use up to `400` execution steps.
-+ ### B. Hard `PLAN_COMPLETE_GATE` (Anti-Premature-Dispatch Gate)
-+ Live AGM dispatch to the target instance is **STRICTLY FORBIDDEN** until ALL 7 checks pass in the running Ultra instance:
-+ 1. Every sentence/clause of the user request maps to an explicit `REQ-01..REQ-NN` entry in `readme.md` and `04-goal-ai-execution-instructions.md`.
-+ 2. Every bug/regression has a grounded **4-part RCA** citing real current-`HEAD` file paths and line ranges (zero guessed paths or stale quotes).
-+ 3. All user-uploaded screenshots are staged inside `02-spec/21-app/<nn>-<slug>/assets/` with strictly relative links.
-+ 4. All relevant spec, cross-link, relative-path, and skill-frontmatter linters exit `0`.
-+ 5. **Blind-Verifier Gap Analysis (`P350..P400`)** reports **`0` critical gaps**, zero drifted citations, and unambiguous instructions for low-tier models.
-+ 6. `--dry-run --json` dispatch succeeds and prints the exact verified `repoPath` and target instance.
-+ 7. If the user explicitly asked to review/discuss the task list first OR unresolved product ambiguities remain, **STOP after `--dry-run`** and wait for user approval before executing live dispatch.
-+ ### C. Auditable User-Authorized Stop-and-Replan Protocol
-+ - **Default stays non-cancelling FIFO (`cancel_running_first: false`).**
-+ - When the user explicitly orders stopping a mistaken prior dispatch so Ultra can re-plan locally first:
-+   1. Inspect live target state: `agm orchestrate running --instance <target> --json` and `agm qe status -i <target>`.
-+   2. Only after explicit user directive, record the audit reason and stop the mistaken queued/running dispatch via AGM (`agm orchestrate stop-running` / explicit Stop action with audit trail). Never cancel silently.
-+   3. Complete Phase 1 (`P001..P400`) locally here in Ultra and pass `PLAN_COMPLETE_GATE` before re-dispatching.
-+ ### D. Multi-Repo Wave Ordering & SSOT-First Self-Update Rules
-+ - **Multi-Repo Wave Ordering:** When a plan spans multiple repositories (e.g., `bug-reporting-api` -> `Antigravity-Manager` -> `gitmap`), organize waves strictly in dependency order (server/API contract first, client/UI second, shared spec/design-system docs alongside or third), with **separate atomic GitMap commits and pushes per repository**.
-+ - **SSOT-First Self-Update Rule:** Any change to Execute V9 itself (`.md` prompt or `skill.md`) MUST be authored in `gitmap` (Root SSOT) FIRST and mirrored identically to `.agents/skills/`, `.cursor/skills/`, and `01-prompts/14-execute/` across connected repositories.
-+ ### 3.0 Target-Repo Stack Overrides (Auto-Load from Repo `agents.md` / `.ai-memory/coding-guidelines.md`)
-+ Always pair the Universal 12-Pillar Matrix below with the target repository's native stack rules so zero cross-language contradictions occur:
-+ - **`Antigravity-Manager` (Rust + TypeScript/React + Tauri):**
-+   - **Rust (`src-tauri/`):** Return `AppError` / `AppResult` with context; genuinely best-effort ops require BOTH `record_ignored(...)` AND a one-line `// Justification:` comment.
-+   - **TypeScript (`src/`):** Route failures through `useErrorStore.getState()` (`captureError` for user-facing, `trackWarning` for benign/best-effort — never bare `catch {}`).
-+   - **Test/Build Gate:** TOTAL BAN on raw `cargo test`, `cargo build`, `npm run build`, `npx tsc --noEmit`, or `--force`. Submit manifests via `agm test enqueue --stdin && agm test`, keep tests in dedicated separate files (`*_tests.rs`, `*.test.ts(x)`), and enforce `total_ram_gb > 12.0` free-RAM bypass.
-+ - **`gitmap` (Go CLI):**
-+   - `*appfault.AppError` / `Result[T]`, centralized `types.go`, Go `byteenum` (`enum.spec.json` + `03-ai-scripts/82-go-byte-enum-generator.py`), `go test`, and `gitmap swap-binary --from <built-path> --kill --force` for binary swaps.
-+ - **`bug-reporting-api` (PHP / Laravel):**
-+   - `ServiceResult` + `AppError` + `ErrorCodeType` + `HttpStatusType`, strict DTO validation, zero raw secret logging, and PHPUnit verification.
-+ - [ ] **800-Step Dual-Phase & `PLAN_COMPLETE_GATE` Passed:** Phase 1 (`P001–P400`, effort-proportional) completed 100% locally in Ultra; Phase 2 (`E001–E400`, effort-proportional, zero filler) is atomic for low-tier models; all 7 `PLAN_COMPLETE_GATE` checks (mapping, 4-part RCAs, staged `assets/`, linters, Gap Analysis `P350–P400`, `--dry-run`, user-approval hold if requested) passed BEFORE any live dispatch.
-+ - [ ] **Zero Coding Guideline Reduction (Stack-Adaptive):** All 12 Pillars of V6 Coding Guidelines + target-repo Stack Overrides (`Antigravity-Manager` Rust/TS `agm test`, `gitmap` Go, `bug-reporting-api` PHP), `R1`–`R16`, and explicit `What to Follow / What NOT to Follow` checklists are intact in the dispatched `/goal` instruction.
-+ - [ ] **SSOT-First & Multi-Repo Ordering Honored:** Any V9 update edited `gitmap` (Root SSOT) first and synced to fleet repos; multi-repo plans order waves by dependency with per-repo atomic commits.
-+ - [ ] **AGM Auto-Discovery & Safe Dispatch Verified:** Verified real repo path (no temp-path collision), ran `--dry-run`, held live dispatch if user requested review/discussion, OR (when authorized) dispatched non-cancelling FIFO, confirmed live status via `agm confirm-running`, and stopped immediately in Ultra.
++ > **Prompt Version:** 9.2.0 (800-Step Dual-Phase Ultra Planner: P001–P400 HERE + E001–E400 Target Executor + `PLAN_COMPLETE_GATE` + 7-Part Low-Tier Blueprint Standard + Stack-Adaptive Guidelines + `/learn` RCA Engine + Verbatim V6 Accountability Block + AGM Cross-Instance `/goal` Dispatcher)
++ 8. **Low-Tier Blueprint & Anti-Thin-Plan Gate Passed:** Every spec file and wave guide passes the 7-Part Low-Tier Model Blueprint Standard below (zero thin 16L–60L summaries, zero missing BEFORE/AFTER anchors).
++ ### Low-Tier Model Blueprint Standard & Anti-Thin-Plan Gate (MANDATORY PRIMARY GOAL)
++ Making every plan, spec, and wave file detailed enough for **low-tier models** (`Gemini Hydrogen Low`, `Flash`, `Llama`) to execute blindly without guessing is a **PRIMARY GOAL** of planning — NOT optional polish.
++ Every single planned edit across `02-spec/21-app/<nn>-<slug>/` and `.ai-memory/plans/subtasks/<nn>-<slug>/` MUST include ALL 7 fields:
++ 1. **Exact Repo-Relative Path & Verified `file:line` Range:** Verified against current `HEAD` via `gitmap cat` or `gitmap aum search` (zero guessed paths, zero stale line numbers, zero absolute drive paths).
++ 2. **Exact Symbol / Selector / Route / Table Name:** The concrete function, struct, method, CLI flag, MCP tool, SQLite table/column, React component, or CSS selector being modified.
++ 3. **Verbatim `BEFORE` Anchor (3–10 lines):** Exact current lines copied from `HEAD` so the low-tier model can locate the edit target immediately without searching blindly.
++ 4. **Verbatim `AFTER` Replacement (Exact Target Code / Text):** Complete drop-in code or Markdown snippet — NEVER write vague verbs like "update logic", "improve handling", "refactor nicely", or "add tests".
++ 5. **Invariants, Edge Cases & Error Contract:** State what MUST NOT change, boundary checks (`nil`, empty, overflow, dirty-file preservation), and exact error wrapper (`*appfault.AppError`, `AppError`, `useErrorStore`, `record_ignored` + `// Justification:`).
++ 6. **File-Size / Function-Size & Disjoint Owner Guard:** Confirm `<= 300L` files (`.tsx <= 100L`), `<= 15L` functions (`<= 8L` preferred), zero nested `if`s, positive `is*`/`has*` booleans, and single `Owned Files` owner per wave.
++ 7. **One-Command Verification Proof & Expected Output:** Exact command to verify the edit (plus expected exit code `0` and concrete stdout/regex/DOM assertion).
++ #### Anti-Thin-Plan Gate (AUTO-REJECT Before Execution or Dispatch)
++ - A spec or wave execution guide (`01-`..`05-`, `02-waves-execution-guide.md`) that is **under 120 lines** when planning multi-file changes, OR contains **thin `16L–60L` summaries** instead of `BEFORE`/`AFTER` blueprints, is an **AUTO-REJECT DEFECT** — expand it before coding or dispatching.
++ - Any row or step using placeholders (`[N]`, `<TBD>`, `TODO`, `"similar to above"`, `"fix as needed"`, `"update accordingly"`) is an **AUTO-REJECT DEFECT**.
++ - Never compress or delete existing specification details to save tokens. Keep each spec file modular (`120–195L` max per file) by splitting into numbered files rather than summarizing away details.
++ - For UI tasks, include exact viewport sizes (`1440x900`, `390x844`), light/dark tokens, exact CSS transitions/radii, and Playwright assertions.
++ - For bug fixes, include the grounded **4+1 `RCA`** (**What**, **Why**, **How**, **Solution**, **+ What to learn**) citing real `HEAD` lines before writing the fix blueprint.
++ - When dispatching cross-instance (`V9`, `V10`, `V11`), the **disk** spec/wave files MUST pass this Anti-Thin-Plan Gate completely before `--dry-run` or live send; compact mode compresses only the prompt envelope via `@[rel-path]` pointers, NEVER the files on disk.
++ ## MUST FOLLOW NON-NEGOTIABLE
++ Listen, past runs of these turns have been sloppy and stupid as fuck: wrong step counts, partial task lists dumped into chat instead of files, plans and session summaries half-filled with "[N]" placeholders, folders skimmed, open ambiguities ignored, CI/CD issues and `plans/subtasks/` forgotten, user commands dropped, coding guidelines bypassed, detailed specs chopped and summarized into useless junk, uppercase readme.md files left uncorrected, `.ai-memory/learned/` created by accident, `strictly-avoid.md` overwritten, and explicit user instructions softened after being told not to. WTF. How on earth are you reverting to this carelessness, are you stupid?? Stop doing that, you stupid fuck. Read the whole codebase, read every folder in `02-spec/` and `.ai-memory/`, confirm root `readme.md` is strictly lowercase, find the root cause in one sentence, capture commands, issues, and pending tasks without omitting a single item, write the spec files and memory files in the right paths, update every index in the same turn, sync `readme.md` with `what-to-read.md`, preserve detailed specs verbatim with zero truncation, group commits with clear messages, and push everything to git before ending. Going deep IS the job. If you are not going deep, you are not doing the job. Violating this is auto-reject on the same tier as RULE 0. Avoid stupidity and being careless, you stupid fuck. Where is your attention, are you stupid? Tell me. Your stupidity is going on top of my head. Where did you learn this stupidity? If I could find you, I could slap you.
 ```
